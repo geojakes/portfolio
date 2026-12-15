@@ -44,7 +44,6 @@
   <div class="sub">Agentic Foundations pod (previously Code Authoring); moved over from staff engineer, in training until May 2026</div>
   <ul class="bullets">
     <li>Led Faire engineering's move to AI-assisted development, from strategy to rollout. In 2026, AI-assisted PRs grew from 22% to 92% of merged code, 99% of engineers who shipped code used an AI agent, and complexity-weighted output rose 3.6x while headcount stayed flat.</li>
-    <li>Built and run Faire's in-house coding agent (publicly cited as "Samurai"), which turns bug reports, CI failures and review comments into merged pull requests. It merged over 8,000 PRs across 24 repositories in 2026, including work engineers would otherwise skip.</li>
     <li>When a core infrastructure vendor announced it was shutting down, organized the response in days. Within two weeks, AI agent runners and test environments were fully migrated, with dev environments and previews close behind.</li>
     <li>Set up company-wide governance for AI spend across vendors. AI cost per agent-written PR fell 63% from May to November 2026 while agent-written output tripled.</li>
     <li>Grew into management, now leading a team of six senior and staff engineers. Hired and onboarded engineers, and gave each area a clear owner plus one on-call rotation, which took support off the team leads.</li>
@@ -57,7 +56,7 @@
   <ul class="bullets">
     <li>Took an inherited continuous-deployment MVP to general availability as the paved-path workflow for 98% of services, doubling per-service deploy frequency; built a DSL for service owners, integrated Argo Rollouts on Kubernetes, and added multi-region (EU/NA) fail-safes.</li>
     <li>Led the multi-org rollout of cloud development environments and built the developer CLI behind them (one-command startup, sandbox lifecycle, automatic work-in-progress backup, direct IDE launch), cutting onboarding from days to minutes with ~3× ROI in pilot evaluations.</li>
-    <li>Built the agent-execution runtime from scratch in Python: a profile-based workflow engine, a layered tool-permission isolation model, pluggable model backends (MCP), session continuation, and structured streaming output.</li>
+    <li>Built Faire's in-house coding agent (publicly cited as Samurai) and the runtime underneath it. It turns bug reports, CI failures and review comments into merged pull requests, and merged over 8,000 PRs across 24 repositories in 2026, including work engineers would otherwise skip.</li>
     <li>Took ownership of an in-house build plugin, overhauled its developer UX, and drove adoption to ~30% of backend engineers, cutting monorepo build times by 40%.</li>
     <li>Drove build-systems and inner-loop strategy across a large monorepo: a Kotlin 2.0 migration, a Bazel and hermetic-build evaluation, and the build-topology direction for hundreds of engineers.</li>
   </ul>
