@@ -291,11 +291,11 @@
               </div>
               <ul class="exp-card__list">
                 <li>Authored Faire's company-wide AI engineering-productivity strategy — a build/wrap/buy investment framework and capability roadmap composing vendor AI tools with internal systems</li>
-                <li>Architected and own an in-house autonomous coding-agent platform (publicly cited as "Samurai") and grew it from a single-agent runner into a multi-vendor platform: one executor drives the Claude, Codex and Cursor SDKs, handles multi-repo and stacked-PR tasks, can pause to ask the requester a question, and attributes cost to each prompt</li>
-                <li>Moved Samurai's agent sandboxes onto Coder with a dedicated Kubernetes node pool and provisioner fleet, and shipped Claude Code bring-your-own-compute sandboxes for web, mobile and data science plus a Cursor Cloud Agent environment, so engineers can run agents off their laptops</li>
-                <li>Built an agent studio for authoring and testing agents: concurrent runs with clean cancellation, normalized event streams across vendors, and a browsable inventory of each agent's tools, MCP servers and input schema</li>
-                <li>Lead the Agentic Foundations pod, six direct reports: consolidated Code Authoring into it, brought remote development, cloud agent sandboxes and the agent studio under it, and set up DRIs per area, an on-duty rotation with a shadow, and a rotational co-ownership model to reduce single-owner risk</li>
-                <li>Led a cross-vendor AI-spend governance program (tiered approvals, identity-based spend limits, burn alerting) and shipped the supporting IAM configuration</li>
+                <li>Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai"), which lets engineers hand whole tasks to coding agents and get back pull requests, and grew it to work with any of the major agent vendors rather than one</li>
+                <li>Gave engineers across web, mobile and data science a way to run coding agents in the cloud instead of on their laptops, and scaled the platform to run many agents at once</li>
+                <li>Built an agent studio where engineers create and test their own agents before rolling them out</li>
+                <li>Lead the Agentic Foundations pod (six direct reports), which owns Faire's agent platform, remote development and cloud agents; set clear owners per area and an on-duty rotation so no system depends on one person</li>
+                <li>Led a cross-vendor AI-spend governance program (tiered approvals, identity-based spend limits, burn alerting) so the org can expand AI tool use with spend under control</li>
               </ul>
             </div>
 
@@ -375,7 +375,7 @@
               </div>
             </div>
             <h3 class="project-card__title">Samurai — Autonomous Coding Agent</h3>
-            <p class="project-card__desc">Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai" in Cursor's case study), including the agent runtime I built from scratch. Grew it from a single-agent runner into a multi-vendor platform: one executor drives the Claude, Codex and Cursor SDKs, works across multiple repositories and stacked PRs, can pause to ask the requester a question, and runs its agents in sandboxes on Coder.</p>
+            <p class="project-card__desc">Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai" in Cursor's case study). Engineers hand it a task and get back a pull request, even when the work spans several repositories, and it is not tied to any one agent vendor, so the team can use whichever agent fits the job.</p>
             <a class="project-card__source" href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               <span>Faire's engineering blog on its agentic development culture</span>
@@ -397,7 +397,7 @@
               <div class="project-card__links"></div>
             </div>
             <h3 class="project-card__title">Agent Studio</h3>
-            <p class="project-card__desc">A workbench for building and testing coding agents: run several agents at once with clean cancellation, inspect each agent's tools, MCP servers and input schema, and replay normalized event streams across Claude, Codex and Cursor.</p>
+            <p class="project-card__desc">A workbench where engineers build and test their own coding agents side by side, across Claude, Codex and Cursor, before rolling them out to the rest of engineering.</p>
             <div class="project-card__tags">
               <span class="tag">AI Agents</span>
               <span class="tag">MCP</span>
@@ -412,7 +412,7 @@
               <div class="project-card__links"></div>
             </div>
             <h3 class="project-card__title">Remote Development</h3>
-            <p class="project-card__desc">Led the multi-org rollout of cloud-based remote dev environments — IDE integration, isolated cloud compute, telemetry-driven optimization — and personally built the CLI tooling (sandbox lifecycle, automatic WIP backup, one-command IDE launch). Cut onboarding from days to minutes with ~3× ROI in pilot evaluations. In 2026 the same platform moved to agents: Claude Code bring-your-own-compute sandboxes for web, mobile and data science, and a Cursor Cloud Agent environment, so engineers can run agents off their laptops.</p>
+            <p class="project-card__desc">Led the multi-org rollout of cloud-based remote dev environments — IDE integration, isolated cloud compute, telemetry-driven optimization — and personally built the CLI tooling (sandbox lifecycle, automatic WIP backup, one-command IDE launch). Cut onboarding from days to minutes with ~3× ROI in pilot evaluations. In 2026 the same platform moved to agents, so engineers in web, mobile and data science can run coding agents in the cloud instead of on their laptops.</p>
             <div class="project-card__tags">
               <span class="tag">Cloud</span>
               <span class="tag">Kubernetes</span>
