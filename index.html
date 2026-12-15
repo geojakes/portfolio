@@ -291,10 +291,10 @@
               </div>
               <ul class="exp-card__list">
                 <li>Authored Faire's company-wide AI engineering-productivity strategy — a build/wrap/buy investment framework and capability roadmap composing vendor AI tools with internal systems</li>
-                <li>Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai"), which lets engineers hand whole tasks to coding agents and get back pull requests, and grew it to work with any of the major agent vendors rather than one</li>
-                <li>Gave engineers across web, mobile and data science a way to run coding agents in the cloud instead of on their laptops, and scaled the platform to run many agents at once</li>
-                <li>Built an agent studio where engineers create and test their own agents before rolling them out</li>
-                <li>Lead the Agentic Foundations pod (six direct reports), which owns Faire's agent platform, remote development and cloud agents; set clear owners per area and an on-duty rotation so no system depends on one person</li>
+                <li>Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai"), which let engineers hand whole tasks to coding agents and get back pull requests, then set the build-vs-buy strategy to move that work onto maturing vendor tools</li>
+                <li>Drove adoption of AI coding tools across engineering through launches and recurring AI hangouts</li>
+                <li>Led an audit of the agent instructions in Faire's backend, web, iOS and Android repositories, so coding agents follow current conventions instead of stale ones</li>
+                <li>Lead the Agentic Foundations pod (six direct reports), which owns Faire's agent platform and remote development; set clear owners per area and an on-duty rotation so no system depends on one person</li>
                 <li>Led a cross-vendor AI-spend governance program (tiered approvals, identity-based spend limits, burn alerting) so the org can expand AI tool use with spend under control</li>
               </ul>
             </div>
@@ -375,7 +375,7 @@
               </div>
             </div>
             <h3 class="project-card__title">Samurai — Autonomous Coding Agent</h3>
-            <p class="project-card__desc">Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai" in Cursor's case study). Engineers hand it a task and get back a pull request, even when the work spans several repositories, and it is not tied to any one agent vendor, so the team can use whichever agent fits the job.</p>
+            <p class="project-card__desc">Architected and own Faire's in-house autonomous coding-agent platform (publicly cited as "Samurai" in Cursor's case study). Engineers hand it a task and get back a pull request, even when the work spans several repositories. Set the build-vs-buy strategy to move this work onto maturing vendor tools as they caught up.</p>
             <a class="project-card__source" href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               <span>Faire's engineering blog on its agentic development culture</span>
@@ -393,16 +393,15 @@
 
           <article class="project-card reveal">
             <div class="project-card__header">
-              <svg aria-hidden="true" class="project-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <svg aria-hidden="true" class="project-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <div class="project-card__links"></div>
             </div>
-            <h3 class="project-card__title">Agent Studio</h3>
-            <p class="project-card__desc">A workbench where engineers build and test their own coding agents side by side, across Claude, Codex and Cursor, before rolling them out to the rest of engineering.</p>
+            <h3 class="project-card__title">Merge-Queue Culprit Finder</h3>
+            <p class="project-card__desc">An AI tool in the merge queue that finds the change behind a failing batch, so engineers don't have to hunt for it by hand. It escalates to a stronger model only when a failure needs it.</p>
             <div class="project-card__tags">
-              <span class="tag">AI Agents</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Event Streaming</span>
-              <span class="tag">DevEx</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">Merge Queue</span>
+              <span class="tag">LLMs</span>
             </div>
           </article>
 
@@ -412,13 +411,12 @@
               <div class="project-card__links"></div>
             </div>
             <h3 class="project-card__title">Remote Development</h3>
-            <p class="project-card__desc">Led the multi-org rollout of cloud-based remote dev environments — IDE integration, isolated cloud compute, telemetry-driven optimization — and personally built the CLI tooling (sandbox lifecycle, automatic WIP backup, one-command IDE launch). Cut onboarding from days to minutes with ~3× ROI in pilot evaluations. In 2026 the same platform moved to agents, so engineers in web, mobile and data science can run coding agents in the cloud instead of on their laptops.</p>
+            <p class="project-card__desc">Led the multi-org rollout of cloud-based remote dev environments — IDE integration, isolated cloud compute, telemetry-driven optimization — and personally built the CLI tooling (sandbox lifecycle, automatic WIP backup, one-command IDE launch). Cut onboarding from days to minutes with ~3× ROI in pilot evaluations.</p>
             <div class="project-card__tags">
               <span class="tag">Cloud</span>
               <span class="tag">Kubernetes</span>
               <span class="tag">AWS</span>
               <span class="tag">DevEx</span>
-              <span class="tag">Cloud Agents</span>
             </div>
           </article>
 
