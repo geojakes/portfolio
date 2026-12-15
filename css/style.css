@@ -1192,6 +1192,12 @@ button:focus-visible {
   font-weight: 600;
 }
 
+.exp-role__note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-md);
+}
+
 .exp-card--education .exp-card__header {
   margin-bottom: 0;
 }
