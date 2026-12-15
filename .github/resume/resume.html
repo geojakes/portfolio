@@ -40,18 +40,25 @@
 
 <h2>Experience</h2>
 <div class="role">
-  <div class="row"><span class="left"><b>Senior Engineering Manager</b>, Faire</span><span class="right">Apr 2026 – Present</span></div>
+  <div class="row"><span class="left"><b>Senior Engineering Manager</b>, Faire</span><span class="right">May 2026 – Present</span></div>
   <div class="sub">Agentic Foundations pod (previously Code Authoring)</div>
   <ul class="bullets">
-    <li>Manage a team of six direct reports; designed a rotational co-ownership model so that no system depends on a single owner.</li>
     <li>Authored Faire's company-wide AI engineering-productivity strategy: a build/wrap/buy investment framework and a capability roadmap that composes vendor AI tools with internal systems into one end-to-end workflow.</li>
-    <li>Architected and own an in-house autonomous coding-agent platform (publicly cited as Samurai), and set the build-vs-buy strategy to migrate it onto maturing vendor tooling.</li>
-    <li>Leading the org-wide rollout of cloud agentic-coding interfaces, including Claude, on an active-active model that keeps multiple agent backends interchangeable and avoids lock-in to a single vendor.</li>
+    <li>Architected and own an in-house autonomous coding-agent platform (publicly cited as Samurai) and grew it from a single-agent runner into a multi-vendor platform: one executor drives the Claude, Codex and Cursor SDKs, handles multi-repo and stacked-PR tasks, can pause to ask the requester a question, and attributes cost to each prompt.</li>
+    <li>Moved Samurai's agent sandboxes onto Coder with a dedicated Kubernetes node pool, and shipped Claude Code bring-your-own-compute sandboxes for web, mobile and data science plus a Cursor Cloud Agent environment, so engineers can run agents off their laptops.</li>
+    <li>Built an agent studio for authoring and testing agents: concurrent runs with clean cancellation, normalized event streams across vendors, and an inventory of each agent's tools, MCP servers and input schema.</li>
+    <li>Lead six direct reports: consolidated Code Authoring into the Agentic Foundations pod, set up DRIs per area, an on-duty rotation with a shadow, and a rotational co-ownership model so that no system depends on a single owner.</li>
     <li>Led a cross-vendor AI-spend governance program (tiered approvals, identity-based spend limits, burn alerting) and shipped the supporting IAM configuration.</li>
   </ul>
 </div>
 <div class="role">
-  <div class="row"><span class="left"><b>Staff Software Engineer</b>, Faire</span><span class="right">Feb 2021 – Apr 2026</span></div>
+  <div class="row"><span class="left"><b>Engineering Manager</b>, Faire</span><span class="right">Early 2026 – May 2026</span></div>
+  <ul class="bullets">
+    <li>Moved from staff engineer into management, leading the Code Authoring pod while staying hands-on in the systems it owns.</li>
+  </ul>
+</div>
+<div class="role">
+  <div class="row"><span class="left"><b>Staff Software Engineer</b>, Faire</span><span class="right">Feb 2021 – Early 2026</span></div>
   <div class="sub">Developer Productivity, Dev Environments &amp; Agentic Coding Platforms</div>
   <ul class="bullets">
     <li>Took an inherited continuous-deployment MVP to general availability as the paved-path workflow for 98% of services, doubling per-service deploy frequency; built a DSL for service owners, integrated Argo Rollouts on Kubernetes, and added multi-region (EU/NA) fail-safes.</li>
@@ -72,10 +79,10 @@
 
 <h2>Skills</h2>
 <ul class="skills">
-  <li><b>Leadership &amp; Strategy:</b> engineering management, technical strategy, build-vs-buy, AI-spend governance, cross-org alignment, hiring and leveling, design docs</li>
-  <li><b>AI Agents &amp; Agentic Coding:</b> autonomous coding-agent platforms, agent orchestration, tool-permission isolation, MCP, vendor-agnostic model backends, LLM evaluation, Claude Code</li>
+  <li><b>Leadership &amp; Strategy:</b> engineering management, technical strategy, build-vs-buy, AI-spend governance, cross-org alignment, hiring and leveling, pod design and ownership models, on-duty and triage processes, design docs</li>
+  <li><b>AI Agents &amp; Agentic Coding:</b> autonomous coding-agent platforms, agent orchestration, tool-permission isolation, MCP, vendor-agnostic model backends, LLM evaluation, Claude Code, Claude Agent SDK, OpenAI Codex SDK, Cursor SDK, agent sandboxing, agent instructions and skills</li>
   <li><b>Dev Environments &amp; Build:</b> cloud dev environments, ephemeral/leased sandboxes, Gradle, Bazel, hermetic builds, build caching, BuildKite, Jenkins</li>
-  <li><b>Deployment &amp; Cloud:</b> continuous deployment, Argo Rollouts, Kubernetes, Docker, Terraform, AWS (EC2, ECR, SQS, Kinesis), Datadog</li>
+  <li><b>Deployment &amp; Cloud:</b> continuous deployment, Argo Rollouts, Kubernetes, Karpenter, Coder, Docker, Terraform, AWS (EC2, ECR, SQS, Kinesis), Datadog</li>
   <li><b>Languages:</b> Kotlin, Python, TypeScript, Groovy, SQL, C#</li>
 </ul>
 

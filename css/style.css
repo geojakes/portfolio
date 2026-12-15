@@ -1152,12 +1152,53 @@ button:focus-visible {
   opacity: 0.5;
 }
 
+/* A company card that holds several roles (e.g. promotions at Faire) */
+.exp-card--company > .exp-card__header {
+  margin-bottom: var(--space-xl);
+}
+
+.exp-role {
+  position: relative;
+  padding-left: var(--space-lg);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.exp-role + .exp-role {
+  margin-top: var(--space-xl);
+}
+
+.exp-role::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.45em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+}
+
+.exp-role__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.exp-role__title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .exp-card--education .exp-card__header {
   margin-bottom: 0;
 }
 
 @media (max-width: 768px) {
-  .exp-card__header {
+  .exp-card__header,
+  .exp-role__header {
     flex-direction: column;
     gap: var(--space-xs);
   }
