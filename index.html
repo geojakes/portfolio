@@ -7,7 +7,7 @@
   <meta name="description" content="George Jacob is a Senior Engineering Manager at Faire who architects developer-productivity platforms — autonomous coding agents, cloud dev environments, and continuous deployment — and the teams that build them.">
   <meta name="author" content="George Jacob">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#17213d">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://georgejacob.ca/">
 
   <!-- Open Graph -->
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://georgejacob.ca/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Illustration of a red Kerala bus named George driving from palm trees to snowy pines, beside the name George Jacob">
+  <meta property="og:image:alt" content="The sentence that opens georgejacob.ca, beside a portrait of George Jacob">
   <meta property="og:url" content="https://georgejacob.ca/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="en_CA">
@@ -29,7 +29,7 @@
   <meta name="twitter:title" content="George Jacob — Engineering Leader &amp; Platform Engineer">
   <meta name="twitter:description" content="Senior Engineering Manager at Faire. I architect developer-productivity platforms — from autonomous coding agents to cloud dev environments — and the teams that build them.">
   <meta name="twitter:image" content="https://georgejacob.ca/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="Illustration of a red Kerala bus named George driving from palm trees to snowy pines, beside the name George Jacob">
+  <meta name="twitter:image:alt" content="The sentence that opens georgejacob.ca, beside a portrait of George Jacob">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -131,355 +131,163 @@
   }
   </script>
 
-  <!-- Fonts are self-hosted: Baloo Chettan 2 (Latin + Malayalam) and Anek Malayalam -->
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/baloo-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/anek-latin.woff2" crossorigin>
-
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk.woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Picks the open part before first paint. Without script, every part is shown. -->
+  <script>
+    (function () {
+      var part = location.hash.slice(1);
+      var parts = ['work', 'games', 'movies', 'music', 'reading', 'kerala'];
+      document.documentElement.dataset.part = parts.indexOf(part) > -1 ? part : 'work';
+    })();
+  </script>
   <script src="/js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#route">Skip to content</a>
 
-  <header class="nav">
-    <a class="nav__name" href="#top">George Jacob</a>
-    <nav aria-label="Main navigation">
+  <header>
+    <div class="bar">
+      <p>George Jacob, Senior Engineering Manager at Faire</p>
       <ul>
-        <li><a href="#route">Route</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#off-duty">Off duty</a></li>
-        <li><a href="#reading">Reading</a></li>
-        <li><a href="#contact">Say hi</a></li>
+        <li><a href="/assets/George_Jacob_Resume.pdf" download>Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
+    </div>
+    <nav class="sentence" id="sentence" aria-label="Parts of the site">
+      <h1>I'm George Jacob, an engineering manager.</h1>
+      I <a href="#work">build coding agents</a>, <a href="#games">play games</a>, <a href="#movies">watch movies</a>, <a href="#music">listen to music</a> and <a href="#reading">read about AI</a>. I'm from <a href="#kerala">Kerala</a>.
     </nav>
   </header>
 
   <main>
 
-    <section class="hero" id="top">
-      <div class="hero__text">
+    <section id="work" tabindex="-1" aria-labelledby="work-title">
+      <h2 class="title" id="work-title">Work</h2>
+      <div class="lead">
         <div>
-          <p class="hero__hi"><span lang="ml">നമസ്കാരം</span>, I'm</p>
-          <h1>George Jacob</h1>
-        </div>
-        <div>
-          <p class="hero__intro">I'm from Kerala and live in Waterloo, Canada. I lead the Agentic Foundations pod at Faire, where we build coding agents and tools for engineers. Away from work it's games, movies, music and reading about AI.</p>
-          <div class="hero__cta">
-            <a class="btn" href="#route">Follow the route</a>
-            <a class="btn btn--line" href="/assets/George_Jacob_Resume.pdf" download>Download resume</a>
-          </div>
-        </div>
-      </div>
-
-      <svg class="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A painted Kerala bus driving from palm trees and backwaters towards snowy pines">
-        <defs>
-          <linearGradient id="hill" x1="0" x2="1"><stop offset="0" stop-color="#5fb58a"/><stop offset=".45" stop-color="#8fcdb0"/><stop offset=".62" stop-color="#d6ebf3"/><stop offset="1" stop-color="#eef8fc"/></linearGradient>
-          <linearGradient id="near" x1="0" x2="1"><stop offset="0" stop-color="#1f7f55"/><stop offset=".42" stop-color="#3f9a6c"/><stop offset=".6" stop-color="#e3f1f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
-          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf8c"/><stop offset="1" stop-color="#2f9c9a"/></linearGradient>
-          <g id="palm">
-            <path d="M-7 0C-4 -70 2 -130 22 -196L31 -193C16 -130 10 -70 11 0Z" fill="#7a4a2b"/>
-            <path d="M3 0C5 -70 12 -130 27 -194L31 -193C16 -130 10 -70 11 0Z" fill="#54301b"/>
-            <g fill="#12633f">
-              <path d="M26 -196C-10 -238 -62 -232 -92 -186C-56 -206 -16 -206 26 -190Z"/>
-              <path d="M26 -196C64 -240 116 -230 142 -182C108 -204 70 -206 26 -190Z"/>
-              <path d="M26 -196C-14 -206 -58 -176 -66 -120C-44 -158 -12 -178 28 -188Z"/>
-              <path d="M26 -196C66 -204 108 -172 114 -114C92 -154 62 -178 24 -188Z"/>
-            </g>
-            <g fill="#2a9160">
-              <path d="M26 -196C6 -244 -24 -262 -64 -254C-28 -244 -2 -224 22 -190Z"/>
-              <path d="M26 -196C44 -246 76 -264 116 -254C80 -244 54 -222 32 -190Z"/>
-            </g>
-            <circle cx="18" cy="-184" r="9" fill="#c47a2c"/><circle cx="34" cy="-182" r="9" fill="#e0953c"/>
-          </g>
-          <g id="pine">
-            <rect x="-7" y="-26" width="14" height="28" fill="#5a3a2a"/>
-            <path d="M0 -218C14 -176 34 -154 48 -142C38 -138 34 -138 28 -139C42 -108 58 -92 72 -82C60 -78 52 -78 44 -80C56 -52 74 -36 88 -26C40 -12 -40 -12 -88 -26C-74 -36 -56 -52 -44 -80C-52 -78 -60 -78 -72 -82C-58 -92 -42 -108 -28 -139C-34 -138 -38 -138 -48 -142C-34 -154 -14 -176 0 -218Z" fill="#1d5a5c"/>
-            <path d="M0 -218C14 -176 34 -154 48 -142C38 -138 34 -138 28 -139C42 -108 58 -92 72 -82C60 -78 52 -78 44 -80C56 -52 74 -36 88 -26C60 -18 30 -15 6 -15Z" fill="#124547"/>
-            <path d="M0 -218C-14 -176 -34 -154 -48 -142C-26 -146 -20 -158 -8 -156C4 -154 8 -168 18 -180C10 -190 4 -204 0 -218ZM-28 -139C-42 -108 -58 -92 -72 -82C-46 -84 -38 -98 -20 -94C-4 -90 2 -108 14 -120C0 -118 -16 -124 -28 -139ZM-44 -80C-56 -52 -74 -36 -88 -26C-54 -28 -46 -42 -24 -36C-6 -32 4 -46 20 -58C-6 -56 -30 -62 -44 -80Z" fill="#fff"/>
-          </g>
-        </defs>
-
-        <circle cx="250" cy="250" r="92" fill="#fff3c4"/>
-        <path d="M0 330C140 262 250 330 380 306C520 280 640 330 760 312C920 288 1040 250 1180 286C1290 312 1380 280 1440 262V600H0Z" fill="url(#hill)"/>
-        <path d="M0 402C120 392 300 398 470 410C420 440 380 470 300 500H0Z" fill="url(#water)"/>
-        <g fill="#fff" opacity=".55"><rect x="60" y="424" width="90" height="4" rx="2"/><rect x="180" y="440" width="130" height="4" rx="2"/><rect x="40" y="456" width="150" height="4" rx="2"/></g>
-        <!-- country boat -->
-        <path d="M128 430C160 446 268 446 306 424C296 456 270 464 218 464C168 464 140 456 128 430Z" fill="#54301b"/>
-        <path d="M168 438C176 398 254 396 266 436C240 444 194 444 168 438Z" fill="#c98b3b"/>
-        <path d="M216 407C246 408 260 420 266 436C252 440 234 442 218 442Z" fill="#a76d29"/>
-
-        <use href="#pine" transform="translate(1010 440) scale(.62)"/><use href="#pine" transform="translate(1130 436) scale(.8)"/><use href="#pine" transform="translate(1235 432) scale(.6)"/>
-        <!-- brick house with snowy roof -->
-        <g>
-          <rect x="1268" y="352" width="128" height="120" fill="#b5483b"/><rect x="1340" y="352" width="56" height="120" fill="#963628"/>
-          <path d="M1252 358L1332 290L1412 358Z" fill="#fff"/><path d="M1332 290L1412 358H1340Z" fill="#dcebf2"/>
-          <rect x="1288" y="376" width="34" height="36" fill="#ffd873"/><path d="M1305 376v36M1288 394h34" stroke="#fff" stroke-width="4"/>
-          <rect x="1352" y="400" width="28" height="72" fill="#17213d"/>
-          <rect x="1362" y="280" width="20" height="50" fill="#963628"/><rect x="1358" y="274" width="28" height="9" fill="#fff"/>
-        </g>
-        <path d="M0 492C160 462 320 476 470 470C640 462 800 478 930 462C1090 446 1270 470 1440 452V600H0Z" fill="url(#near)"/>
-        <use href="#palm" transform="translate(70 510) scale(1.32)"/><use href="#palm" transform="translate(352 492) scale(-.95 .95)"/><use href="#palm" transform="translate(442 486) scale(.72)"/>
-        <use href="#pine" transform="translate(1072 494) scale(.98)"/><use href="#pine" transform="translate(1195 506) scale(1.25)"/>
-        <path d="M1240 506C1240 480 1274 480 1300 492C1320 476 1356 480 1366 506Z" fill="#fff"/>
-
-        <!-- road -->
-        <path d="M0 520H1440V600H0Z" fill="#3a4260"/><path d="M0 520H1440V528H0Z" fill="#2b3350"/>
-        <path d="M20 566H1440" stroke="#fff" stroke-width="6" stroke-dasharray="54 42"/>
-
-        <g fill="#fff">
-          <circle class="flake" cx="905" cy="-20" r="5" style="animation-delay:-2s"/><circle class="flake" cx="985" cy="-20" r="4" style="animation-delay:-6s"/><circle class="flake" cx="1065" cy="-20" r="6" style="animation-delay:-4s"/><circle class="flake" cx="1150" cy="-20" r="4" style="animation-delay:-1s"/><circle class="flake" cx="1230" cy="-20" r="5" style="animation-delay:-7s"/><circle class="flake" cx="1310" cy="-20" r="6" style="animation-delay:-3s"/><circle class="flake" cx="1395" cy="-20" r="4" style="animation-delay:-5s"/>
-        </g>
-
-        <!-- the bus -->
-        <g class="bus" id="bus" role="button" tabindex="0" aria-label="Sound the bus horn">
-          <ellipse cx="724" cy="556" rx="258" ry="12" fill="#1c233d"/>
-          <g class="bus__body">
-            <!-- roof luggage: boombox, film reel, controller, books -->
-            <g>
-              <rect x="520" y="276" width="96" height="56" rx="8" fill="#17213d"/><path d="M540 276v-12h56v12" fill="none" stroke="#17213d" stroke-width="6"/>
-              <circle cx="543" cy="306" r="16" fill="#a9ddf2"/><circle cx="543" cy="306" r="6" fill="#17213d"/><circle cx="593" cy="306" r="16" fill="#a9ddf2"/><circle cx="593" cy="306" r="6" fill="#17213d"/><rect x="558" y="284" width="20" height="9" fill="#ffc423"/>
-              <circle cx="664" cy="294" r="38" fill="#0b5a5c"/><circle cx="664" cy="294" r="6" fill="#fff"/><g fill="#d5eff8"><circle cx="664" cy="273" r="10"/><circle cx="684" cy="287" r="10"/><circle cx="677" cy="311" r="10"/><circle cx="651" cy="311" r="10"/><circle cx="644" cy="287" r="10"/></g>
-              <path d="M726 288C746 280 786 280 806 288C818 296 826 332 812 334C800 336 794 318 784 316H748C738 318 732 336 720 334C706 332 714 296 726 288Z" fill="#fff"/><path d="M736 300h16M744 292v16" stroke="#17213d" stroke-width="5"/><circle cx="784" cy="304" r="5" fill="#cf2430"/><circle cx="796" cy="296" r="5" fill="#0b5a5c"/>
-              <rect x="836" y="318" width="74" height="14" fill="#0b5a5c"/><rect x="842" y="304" width="66" height="14" fill="#fff"/><rect x="838" y="290" width="68" height="14" fill="#cf2430"/>
-            </g>
-            <path d="M494 330H930M504 330v14M610 330v14M716 330v14M822 330v14M922 330v14" stroke="#17213d" stroke-width="5"/>
-            <!-- body -->
-            <path class="bus__outline" d="M474 362C474 348 482 342 496 342H928C952 342 962 352 968 372L984 446V530H474Z" fill="#cf2430"/>
-            <path d="M474 362C474 348 482 342 496 342H928C944 342 954 347 960 356H474Z" fill="#fff"/>
-            <path d="M474 440H983L984 446V474H474Z" fill="#ffc423"/>
-            <path d="M474 474H984V482H474Z" fill="#fff"/><path d="M474 512H984V530H474Z" fill="#8f1224"/>
-            <!-- windows -->
-            <g fill="#17213d"><rect x="488" y="368" width="70" height="62" rx="4"/><rect x="566" y="368" width="70" height="62" rx="4"/><rect x="644" y="368" width="70" height="62" rx="4"/><rect x="722" y="368" width="70" height="62" rx="4"/></g>
-            <g fill="#0b8c8c"><rect x="488" y="368" width="70" height="15"/><rect x="566" y="368" width="70" height="22"/><rect x="644" y="368" width="70" height="15"/><rect x="722" y="368" width="70" height="15"/></g>
-            <g stroke="#fff" stroke-width="3"><path d="M488 408h70M566 408h70M644 408h70M722 408h70"/></g>
-            <!-- door and cab -->
-            <rect x="802" y="368" width="50" height="152" rx="4" fill="#8f1224"/><rect x="808" y="374" width="38" height="60" fill="#a9ddf2"/><path d="M827 368v152" stroke="#cf2430" stroke-width="4"/>
-            <path d="M864 368H944C950 368 953 371 955 377L966 432H864Z" fill="#bfe8f6"/>
-            <!-- driver: beard and glasses -->
-            <g>
-              <path d="M884 432C884 416 896 412 908 412C922 412 932 418 932 432Z" fill="#24407a"/>
-              <ellipse cx="909" cy="397" rx="15" ry="18" fill="#a5673f"/>
-              <path d="M894 396C894 418 902 422 911 422C920 422 925 414 925 398C920 408 914 406 909 407C902 407 897 406 894 396Z" fill="#1a1413"/>
-              <path d="M892 398C887 380 896 372 910 373C924 373 928 382 925 392C918 388 906 389 899 386C897 390 895 394 892 398Z" fill="#1a1413"/>
-              <rect x="903" y="392" width="10" height="8" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="916" y="392" width="9" height="8" rx="3" fill="none" stroke="#fff" stroke-width="2"/>
-            </g>
-            <path d="M936 432L948 412" stroke="#17213d" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="973" cy="494" r="10" fill="#fff3c4"/><rect x="474" y="488" width="8" height="18" fill="#ffc423"/>
-            <rect x="966" y="516" width="26" height="14" rx="4" fill="#17213d"/>
-            <text class="paint" x="640" y="466" font-size="25" fill="#17213d" text-anchor="middle" lang="ml">കോഴിക്കോട് – Waterloo</text>
-            <text class="paint" x="690" y="507" font-size="25" fill="#fff" text-anchor="middle">GEORGE</text>
-            <path d="M604 498c10-14 24-14 34 0c-10 10-24 10-34 0ZM742 498c10-14 24-14 34 0c-10 10-24 10-34 0Z" fill="#ffc423"/>
-          </g>
-          <g>
-            <circle cx="566" cy="530" r="31" fill="#17213d"/><circle cx="566" cy="530" r="15" fill="#ffc423"/><circle cx="566" cy="530" r="5" fill="#17213d"/>
-            <circle cx="902" cy="530" r="31" fill="#17213d"/><circle cx="902" cy="530" r="15" fill="#ffc423"/><circle cx="902" cy="530" r="5" fill="#17213d"/>
-          </g>
-          <g class="horn" stroke="#17213d" stroke-width="6" stroke-linecap="round" fill="none"><path d="M1002 480c10 10 10 22 0 32M1018 468c18 18 18 38 0 56"/></g>
-        </g>
-      </svg>
-    </section>
-
-    <section class="band" id="route">
-      <div class="wrap">
-        <div class="route__top">
-          <div>
-            <h2>Calicut to Waterloo, five stops</h2>
-            <p class="lede">I started out studying computer science in Kerala. Along the way I went from fixing slow builds to leading a team that builds coding agents.</p>
-            <p class="lede">What hasn't changed is the job I like best: finding what slows engineers down and getting rid of it.</p>
-          </div>
-          <div class="pass">
-            <p class="pass__head"><span>Season pass</span><span lang="ml">ജോർജ്</span></p>
-            <img src="/assets/george-jacob-420.jpg" width="132" height="160" alt="Portrait of George Jacob, smiling, with a beard and clear-framed glasses">
-            <dl>
-              <div><dt>Boarded in</dt><dd>Kerala, India</dd></div>
-              <div><dt>Now at</dt><dd>Waterloo, Ontario</dd></div>
-              <div><dt>Speaks</dt><dd>English and Malayalam</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <div class="stops" id="stops">
-          <svg class="stops__bus" id="stops-bus" viewBox="0 0 68 84" aria-hidden="true"><rect x="8" y="70" width="12" height="14" rx="4" fill="#17213d" stroke="#fff" stroke-width="2"/><rect x="48" y="70" width="12" height="14" rx="4" fill="#17213d" stroke="#fff" stroke-width="2"/><path d="M4 18C4 6 10 2 20 2H48C58 2 64 6 64 18V74H4Z" fill="#cf2430" stroke="#fff" stroke-width="3"/><rect x="14" y="7" width="40" height="11" rx="2" fill="#ffc423"/><rect x="10" y="23" width="48" height="24" rx="4" fill="#bfe8f6"/><path d="M34 23v24" stroke="#cf2430" stroke-width="3"/><path d="M5 53H63V60H5Z" fill="#ffc423"/><circle cx="14" cy="67" r="4" fill="#fff3c4"/><circle cx="54" cy="67" r="4" fill="#fff3c4"/></svg>
-          <ol>
-          <li class="stop">
-            <div>
-              <p class="stop__when">2011 to 2015</p>
-              <h3>NIT Calicut</h3>
-              <p class="stop__role">B.Tech, Computer Science and Engineering</p>
-              <p>Four years at the National Institute of Technology in Calicut, or Kozhikode as the bus board says.</p>
-            </div>
-          </li>
-          <li class="stop">
-            <div>
-              <p class="stop__when">2016 to 2018</p>
-              <h3>University of Waterloo</h3>
-              <p class="stop__role">M.A.Sc., Electrical and Computer Engineering</p>
-              <p>A move to Canada for a research master's, which taught me to dig into a problem before trying to fix it.</p>
-            </div>
-          </li>
-          <li class="stop">
-            <div>
-              <p class="stop__when">February 2018 to December 2020</p>
-              <h3>Magnet Forensics</h3>
-              <p class="stop__role">Software Engineer</p>
-              <p>I made product builds much faster with caching and parallel work, and designed the checks that installers went through before release.</p>
-            </div>
-            <p class="stop__fact"><b>66%</b> less time waiting for a build</p>
-          </li>
-          <li class="stop">
-            <div>
-              <p class="stop__when">February 2021 to April 2026</p>
-              <h3>Faire</h3>
-              <p class="stop__role">Staff Software Engineer</p>
-              <p>I took continuous deployment from an early version to nearly every service, and services now deploy twice as often. I also led the move to cloud dev environments, which cut onboarding from days to minutes.</p>
-            </div>
-            <p class="stop__fact"><b>98%</b> of services on continuous deployment</p>
-          </li>
-          <li class="stop">
-            <div>
-              <p class="stop__when">April 2026 to now</p>
-              <h3>Faire, in the driver's seat</h3>
-              <p class="stop__role">Senior Engineering Manager</p>
-              <p>I manage the Agentic Foundations pod and wrote the company's strategy for AI in engineering: what to build, what to wrap, what to buy, and how to keep the bill under control.</p>
-            </div>
-            <p class="stop__fact"><b>6</b> people on the pod I manage</p>
-          </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="band work" id="work">
-      <div class="wrap">
-        <h2>Things I've built</h2>
-        <div class="work__grid">
-          <article class="lead">
-            <svg viewBox="0 0 400 190" aria-hidden="true">
-              <circle cx="200" cy="104" r="86" fill="#ffc423"/>
-              <path d="M112 112C112 48 152 26 200 26C248 26 288 48 288 112L312 138C276 130 124 130 88 138Z" fill="#17213d"/>
-              <path d="M200 26C248 26 288 48 288 112L312 138C286 132 240 130 204 130Z" fill="#0c1430"/>
-              <path d="M200 60C180 40 160 14 130 6C142 32 164 58 194 74ZM200 60C220 40 240 14 270 6C258 32 236 58 206 74Z" fill="#fff"/>
-              <circle cx="200" cy="66" r="13" fill="#cf2430" stroke="#fff" stroke-width="4"/>
-              <path d="M136 132H264V152C264 176 238 188 200 188C162 188 136 176 136 152Z" fill="#17213d"/>
-              <path d="M150 140H250V158H150Z" fill="#a9ddf2"/>
-              <path d="M168 144l8 5l-8 5M184 155h12" stroke="#17213d" stroke-width="3" fill="none"/>
-            </svg>
-            <h3>Samurai</h3>
-            <p>Faire's in-house coding agent. You hand it an engineering task and it works through it on its own, in the background, across repositories. It isn't tied to one AI vendor. I designed it, and later set the plan for moving to vendor tools as they caught up.</p>
-            <a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Read about it on Faire's engineering blog</a>
-          </article>
-          <ul class="jobs">
-            <li><h3>The engine under the agents</h3><p>A command-line runtime, written from scratch, that runs coding agents inside sandboxes. It controls which tools an agent may use, swaps between AI models and picks up sessions where they left off.</p></li>
-            <li><h3>Laptops optional</h3><p>Cloud dev environments for several engineering orgs, plus the command-line tool that starts one, backs up unfinished work and opens your editor. The pilot returned about three times its cost.</p></li>
-            <li><h3>Deploys that run themselves</h3><p>Continuous deployment across Europe and North America, with automatic checks along the way and a small language that lets service owners describe their own rollout.</p></li>
-            <li><h3>Shorter coffee breaks</h3><p>A build plugin I took over and reworked. About 30% of backend engineers picked it up, and monorepo build times dropped 40%.</p></li>
-            <li><h3>Holograms in the operating room</h3><p>A mixed-reality framework on Microsoft HoloLens that gives surgeons live 3D guidance during breast cancer operations.</p></li>
+          <p class="intro">I'm a Senior Engineering Manager at Faire. I lead the team that builds coding agents for our engineers, and I've spent most of my career making software faster to build and ship.</p>
+          <ul class="facts">
+            <li><strong>98%</strong> of Faire services on continuous deployment</li>
+            <li><strong>40%</strong> faster monorepo builds</li>
+            <li><strong>Minutes</strong> to onboard, down from days, with cloud dev environments</li>
           </ul>
         </div>
-        <div class="tools">
-          <h3>In the toolbox</h3>
-          <p>Kotlin, Python, TypeScript, Groovy, SQL and C#. Gradle, Bazel, Buildkite and Jenkins. Kubernetes, Argo Rollouts, AWS, Terraform and Datadog. MCP, agent orchestration and LLM evaluation.</p>
-        </div>
+        <img src="/assets/george-jacob-420.jpg" width="420" height="420" alt="Portrait of George Jacob, Senior Engineering Manager at Faire">
       </div>
+
+      <h2>Projects</h2>
+      <ul class="rows">
+        <li>
+          <h3>Samurai</h3>
+          <p>Faire's in-house coding agent. It runs engineering tasks on its own, in the background, across repositories, and it isn't tied to one AI vendor. I designed it, then set the plan for moving to vendor tools as they matured. <a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Read about it on Faire's engineering blog</a></p>
+        </li>
+        <li>
+          <h3>Agent runtime</h3>
+          <p>A command-line runtime I wrote from scratch, in Python, to run coding agents inside sandboxes. It has layered tool permissions, interchangeable model backends over MCP, resumable sessions and structured streaming output.</p>
+        </li>
+        <li>
+          <h3>Continuous deployment</h3>
+          <p>I took an inherited tool to general availability and doubled how often each service deploys. It has a Kotlin configuration language for service owners, Argo Rollouts, and automated checks across Europe and North America.</p>
+        </li>
+        <li>
+          <h3>Cloud dev environments</h3>
+          <p>Isolated cloud machines with editor integration, rolled out across several engineering orgs. I also built the command-line tool that manages them and backs up unfinished work. The pilot returned about three times its cost.</p>
+        </li>
+        <li>
+          <h3>Build plugin</h3>
+          <p>An in-house plugin I took over and redesigned. About 30% of backend engineers adopted it, and monorepo build times dropped 40%.</p>
+        </li>
+        <li>
+          <h3>HoloLens surgery framework</h3>
+          <p>Mixed-reality software, in C# and Unity, that gives surgeons live 3D guidance during breast cancer operations.</p>
+        </li>
+      </ul>
+
+      <!-- TODO(George): two or three views on engineering and managing people, in your words. -->
+      <h2>How I think</h2>
+      <p class="intro">[Two or three of George's views on engineering and managing people]</p>
+
+      <h2>Experience</h2>
+      <ul class="rows">
+        <li><p class="meta">April 2026 to now</p><div><h3>Senior Engineering Manager, Faire</h3><p>I manage the six-person Agentic Foundations pod. I wrote the company strategy for AI in engineering, covering what to build, wrap or buy, and led the program that keeps AI spending under control.</p></div></li>
+        <li><p class="meta">February 2021 to April 2026</p><div><h3>Staff Software Engineer, Faire</h3><p>Continuous deployment, cloud dev environments, build tooling and the agent runtime.</p></div></li>
+        <li><p class="meta">February 2018 to December 2020</p><div><h3>Software Engineer, Magnet Forensics</h3><p>I cut product build times by 66% and designed the checks installers went through before release.</p></div></li>
+        <li><p class="meta">2016 to 2018</p><div><h3>M.A.Sc., University of Waterloo</h3><p>Electrical and Computer Engineering</p></div></li>
+        <li><p class="meta">2011 to 2015</p><div><h3>B.Tech, NIT Calicut</h3><p>Computer Science and Engineering</p></div></li>
+      </ul>
+
+      <h2>Tools</h2>
+      <p class="intro">Kotlin, Python, TypeScript, Groovy, SQL and C#. Gradle, Bazel, Buildkite and Jenkins. Kubernetes, Argo Rollouts, AWS, Terraform and Datadog. MCP, agent orchestration and LLM evaluation.</p>
+
+      <p class="next">I also <a href="#reading">read about AI</a>.</p>
     </section>
 
-    <section class="band off" id="off-duty">
-      <div class="wrap">
-        <h2>Off duty</h2>
-        <p class="lede">I love gaming, so this site has a game. Get the bus to Waterloo. Jump the coconuts in Kerala, then watch for geese once it starts to snow.</p>
-
-        <div class="game">
-          <div class="game__screen">
-            <canvas id="game" width="960" height="320" tabindex="0" role="img" aria-label="Bus game. Press space or tap to jump over coconuts and geese."></canvas>
-          </div>
-          <div class="game__bar">
-            <button class="btn" id="game-start" type="button">Start driving</button>
-            <p>Tap the screen, or press space, to jump.</p>
-            <p class="game__score" id="game-score" aria-live="off">0 m</p>
-          </div>
-        </div>
-
-        <!-- TODO(George): replace every .todo line below with a real favourite. -->
-        <div class="faves">
-          <div>
-            <h3>Games I love</h3>
-            <ul class="carts">
-              <li class="todo">Favourite game goes here</li>
-              <li class="todo">The one I replay</li>
-              <li class="todo">What I'm playing now</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Movies I love</h3>
-            <ul class="tickets">
-              <li class="todo">Favourite movie goes here</li>
-              <li class="todo">Best Malayalam movie</li>
-              <li class="todo">Last one I saw and liked</li>
-            </ul>
-          </div>
-          <div>
-            <h3>On the bus stereo</h3>
-            <div class="tape">
-              <ol>
-                <li class="todo">Favourite song goes here</li>
-                <li class="todo">Favourite artist</li>
-                <li class="todo">Song for a long drive</li>
-              </ol>
-              <svg viewBox="0 0 200 56" aria-hidden="true"><rect width="200" height="56" rx="28" fill="#07393f"/><circle cx="34" cy="28" r="19" fill="#fff"/><circle cx="166" cy="28" r="19" fill="#fff"/><g stroke="#07393f" stroke-width="5"><path d="M34 13v30M21 20l26 16M21 36l26-16M166 13v30M153 20l26 16M153 36l26-16"/></g><rect x="66" y="16" width="68" height="24" fill="#5a2f1c"/></svg>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- TODO(George): replace the bracketed entries in Games, Movies, Music and Kerala. -->
+    <section id="games" tabindex="-1" aria-labelledby="games-title">
+      <h2 class="title" id="games-title">Games</h2>
+      <ul class="picks">
+        <li><h3>[Game one]</h3><p>[Why it stuck]</p></li>
+        <li><h3>[Game two]</h3><p>[Why it stuck]</p></li>
+        <li><h3>[Game three]</h3><p>[Why it stuck]</p></li>
+      </ul>
+      <p class="next">I also <a href="#movies">watch movies</a>.</p>
     </section>
 
-    <section class="band" id="reading">
-      <div class="wrap">
-        <h2>Reading for the ride</h2>
-        <p class="lede">I read a lot about AI. These are worth your time if you build with agents, or are about to.</p>
-        <!-- TODO(George): starter picks chosen for you. Keep, swap or reorder. -->
-        <ul class="shelf">
-          <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer"><p class="shelf__from">Anthropic <span>December 2024</span></p><div><h3>Building effective agents</h3><p>Start with simple patterns, and add complexity only when it measurably helps.</p></div></a></li>
-          <li><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer"><p class="shelf__from">Addy Osmani <span>April 2026</span></p><div><h3>Long-running agents</h3><p>How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></div></a></li>
-          <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer"><p class="shelf__from">Simon Willison <span>June 2025</span></p><div><h3>The lethal trifecta for AI agents</h3><p>Private data, untrusted content and a way to send things out. Give an agent all three and it can be tricked into leaking.</p></div></a></li>
-          <li><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer"><p class="shelf__from">METR <span>March 2025</span></p><div><h3>Measuring AI ability to complete long software tasks</h3><p>Measures progress by how long a task an agent can finish. The page links to METR's newer numbers.</p></div></a></li>
-          <li><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer"><p class="shelf__from">Luke Bjerring, Faire <span>August 2026</span></p><div><h3>Faire's agentic development culture</h3><p>How the place I work is changing the way it writes software, Samurai included.</p></div></a></li>
-        </ul>
-      </div>
+    <section id="movies" tabindex="-1" aria-labelledby="movies-title">
+      <h2 class="title" id="movies-title">Movies</h2>
+      <ul class="picks">
+        <li><h3>[Movie one]</h3><p>[Year, director and why you like it]</p></li>
+        <li><h3>[Movie two]</h3><p>[Year, director and why you like it]</p></li>
+        <li><h3>[Movie three]</h3><p>[Year, director and why you like it]</p></li>
+      </ul>
+      <p class="next">I also <a href="#music">listen to music</a>.</p>
     </section>
 
-    <section class="band end" id="contact">
-      <div class="wrap">
-        <h2>Last stop. Say hi.</h2>
-        <p class="lede">Write to me about coding agents, a job, a game I should play or a movie I should have seen by now.</p>
-        <p class="end__links">
-          <a href="mailto:georgejakes@gmail.com">georgejakes@gmail.com</a>
-          <a href="https://www.linkedin.com/in/georgepjacob" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/geojakes" target="_blank" rel="me noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=81fERxcAAAAJ" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
-          <a href="/assets/George_Jacob_Resume.pdf" download>Resume</a>
-        </p>
-      </div>
-      <!-- a Kerala houseboat at night -->
-      <svg class="end__scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle cx="1010" cy="92" r="52" fill="#fff3c4"/>
-        <path d="M0 214C160 176 300 220 470 196C640 172 800 214 960 192C1130 170 1290 206 1440 182V280H0Z" fill="#0a4a4e"/>
-        <g opacity=".9"><use href="#palm" transform="translate(300 250) scale(.8)"/><use href="#palm" transform="translate(396 246) scale(-.6 .6)"/><use href="#palm" transform="translate(1180 246) scale(.86)"/><use href="#palm" transform="translate(1290 244) scale(-.62 .62)"/></g>
-        <rect y="244" width="1440" height="156" fill="#0f6b6c"/>
-        <g fill="#fff3c4" opacity=".7"><rect x="966" y="262" width="92" height="5" rx="2"/><rect x="984" y="282" width="60" height="5" rx="2"/><rect x="950" y="304" width="118" height="5" rx="2"/><rect x="992" y="328" width="44" height="5" rx="2"/></g>
-        <g>
-          <path d="M452 262C500 300 840 304 930 246C916 316 868 336 690 336C540 336 476 318 452 262Z" fill="#3b2013"/>
-          <path d="M690 336C868 336 916 316 930 246C880 278 790 290 690 291Z" fill="#28140b"/>
-          <path d="M530 284C520 200 566 168 640 166H760C826 168 862 200 856 276C770 292 620 296 530 284Z" fill="#c98b3b"/>
-          <path d="M690 166H760C826 168 862 200 856 276C800 286 740 290 690 291Z" fill="#a76d29"/>
-          <g fill="none" stroke="#7d4c1a" stroke-width="3"><path d="M574 288C566 214 590 184 616 168M632 291C626 214 636 186 650 166M806 283C812 214 792 184 772 167"/></g>
-          <path d="M584 278V240C584 222 620 222 620 240V280ZM646 282V240C646 222 682 222 682 240V282ZM716 282V240C716 222 752 222 752 240V280Z" fill="#ffd873"/>
-        </g>
-        <g fill="#2f9c9a"><rect x="180" y="300" width="160" height="5" rx="2"/><rect x="500" y="356" width="240" height="5" rx="2"/><rect x="1130" y="320" width="150" height="5" rx="2"/><rect x="260" y="346" width="90" height="5" rx="2"/></g>
-      </svg>
+    <section id="music" tabindex="-1" aria-labelledby="music-title">
+      <h2 class="title" id="music-title">Music</h2>
+      <ul class="picks">
+        <li><h3>[Album or artist one]</h3><p>[Why you play it]</p></li>
+        <li><h3>[Album or artist two]</h3><p>[Why you play it]</p></li>
+        <li><h3>[Album or artist three]</h3><p>[Why you play it]</p></li>
+      </ul>
+      <p class="next">I also <a href="#reading">read about AI</a>.</p>
+    </section>
+
+    <!-- Starter picks, not yet confirmed by George. -->
+    <section id="reading" tabindex="-1" aria-labelledby="reading-title">
+      <h2 class="title" id="reading-title">Reading about AI</h2>
+      <p class="intro">Articles worth your time if you build with agents, or are about to.</p>
+      <ul class="picks">
+        <li><h3><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a></h3><p>Anthropic, December 2024. Start with simple patterns, and add complexity only when it measurably helps.</p></li>
+        <li><h3><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Long-running agents</a></h3><p>Addy Osmani, April 2026. How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></li>
+        <li><h3><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">The lethal trifecta for AI agents</a></h3><p>Simon Willison, June 2025. Private data, untrusted content and a way to send things out. An agent with all three can be tricked into leaking.</p></li>
+        <li><h3><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer">Measuring AI ability to complete long software tasks</a></h3><p>METR, March 2025. Measures progress by how long a task an agent can finish. The page links to newer results.</p></li>
+        <li><h3><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Faire's agentic development culture</a></h3><p>Luke Bjerring, August 2026. How the company I work for is changing the way it writes software.</p></li>
+      </ul>
+      <p class="next">I'm from <a href="#kerala">Kerala</a>.</p>
+    </section>
+
+    <section id="kerala" tabindex="-1" aria-labelledby="kerala-title">
+      <h2 class="title" id="kerala-title">Kerala</h2>
+      <p class="intro">I'm from Kerala, on India's southwest coast, and I speak Malayalam. I studied computer science at NIT Calicut before moving to Canada for my master's at Waterloo, where I still live.</p>
+      <ul class="picks">
+        <li><h3>[A story from Kerala]</h3><p>[A place, a dish, a person or a memory, in a few sentences]</p></li>
+      </ul>
+      <p class="next">These days I <a href="#work">build coding agents</a>.</p>
     </section>
 
   </main>
 
-  <footer><div class="wrap"><p>&copy; 2026 George Jacob. Psst: the bus at the top has a horn.</p></div></footer>
+  <footer id="contact" aria-label="Contact">
+    <p>George Jacob, Waterloo, Ontario</p>
+    <ul>
+      <li><a href="mailto:georgejakes@gmail.com">georgejakes@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/georgepjacob" target="_blank" rel="me noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/geojakes" target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=81fERxcAAAAJ" target="_blank" rel="me noopener noreferrer">Google Scholar</a></li>
+    </ul>
+  </footer>
+
 </body>
 </html>
