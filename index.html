@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://georgejacob.ca/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A stack of labelled VHS tapes, Work, Games, Movies, Music, Reading and Kerala, beside the name George Jacob">
+  <meta property="og:image:alt" content="A stack of labelled VHS tapes, Work, Reading and writing, and Side projects, beside the name George Jacob">
   <meta property="og:url" content="https://georgejacob.ca/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="en_CA">
@@ -29,7 +29,7 @@
   <meta name="twitter:title" content="George Jacob — Engineering Leader &amp; Platform Engineer">
   <meta name="twitter:description" content="Senior Engineering Manager at Faire. I architect developer-productivity platforms — from autonomous coding agents to cloud dev environments — and the teams that build them.">
   <meta name="twitter:image" content="https://georgejacob.ca/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="A stack of labelled VHS tapes, Work, Games, Movies, Music, Reading and Kerala, beside the name George Jacob">
+  <meta name="twitter:image:alt" content="A stack of labelled VHS tapes, Work, Reading and writing, and Side projects, beside the name George Jacob">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -138,7 +138,7 @@
   <script>
     (function () {
       var part = location.hash.slice(1);
-      var parts = ['work', 'games', 'movies', 'music', 'reading', 'kerala'];
+      var parts = ['work', 'reading', 'side-projects'];
       document.documentElement.dataset.part = parts.indexOf(part) > -1 ? part : 'work';
     })();
   </script>
@@ -154,18 +154,31 @@
     </ul>
   </header>
 
-  <div class="deck">
-    <nav class="tapes" aria-label="Parts of the site">
-      <a class="tape tape--work" href="#work"><span class="tape__label"><span class="tape__title">Work</span> <span class="tape__note">2018 to now</span></span></a>
-      <a class="tape tape--games" href="#games"><span class="tape__label"><span class="tape__title">Games</span></span></a>
-      <a class="tape tape--movies" href="#movies"><span class="tape__label"><span class="tape__title">Movies</span></span></a>
-      <a class="tape tape--music" href="#music"><span class="tape__label"><span class="tape__title">Music</span></span></a>
-      <a class="tape tape--reading" href="#reading"><span class="tape__label"><span class="tape__title">Reading</span> <span class="tape__note">On AI</span></span></a>
-      <a class="tape tape--kerala" href="#kerala"><span class="tape__label"><span class="tape__title">Kerala</span> <span class="tape__note">Where I'm from</span></span></a>
-    </nav>
+  <nav class="mini" id="mini" aria-label="Parts of the site, short">
+    <a href="#work">Work</a>
+    <a href="#reading">Reading</a>
+    <a href="#side-projects">Side projects</a>
+    <a href="/assets/George_Jacob_Resume.pdf" download>Resume</a>
+  </nav>
 
-    <div>
-      <p class="osd" aria-hidden="true"><span>PLAY<svg viewBox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></svg></span><span id="counter">0:00:00</span></p>
+  <div class="deck">
+    <div class="shelf">
+      <nav class="tapes" aria-label="Parts of the site">
+        <a class="tape" data-title="Work" href="#work"><span class="tape__shell"><span class="tape__label"><span class="tape__title">Work</span> <span class="tape__note">Projects, experience, tools</span></span></span></a>
+        <a class="tape" data-title="Reading &amp; writing" href="#reading"><span class="tape__shell"><span class="tape__label"><span class="tape__title">Reading &amp; writing</span> <span class="tape__note">Articles and blog posts</span></span></span></a>
+        <a class="tape" data-title="Side projects" href="#side-projects"><span class="tape__shell"><span class="tape__label"><span class="tape__title">Side projects</span> <span class="tape__note">What I build in my free time</span></span></span></a>
+      </nav>
+
+      <div class="player" id="player" aria-hidden="true">
+        <span class="player__slot" id="slot"></span>
+        <span class="player__play">PLAY<svg viewBox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></svg></span>
+        <span id="counter">0:00:00</span>
+        <svg class="player__reels" viewBox="0 0 120 40">
+          <g id="reel-left" transform="translate(28 20)"><circle class="pack" r="17"/><g class="hub"><circle r="6"/><path d="M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3"/></g></g>
+          <g id="reel-right" transform="translate(92 20)"><circle class="pack" r="8"/><g class="hub"><circle r="6"/><path d="M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3"/></g></g>
+        </svg>
+      </div>
+    </div>
 
     <main>
 
@@ -183,7 +196,7 @@
           <img src="/assets/george-jacob-420.jpg" width="420" height="420" alt="Portrait of George Jacob, Senior Engineering Manager at Faire">
         </div>
 
-        <h3 class="sub">Projects</h3>
+        <h3 class="sub">What I've built</h3>
         <ul class="rows">
           <li>
             <h4>Samurai</h4>
@@ -211,10 +224,6 @@
           </li>
         </ul>
 
-        <!-- TODO(George): two or three views on engineering and managing people, in your words. -->
-        <h3 class="sub">How I think</h3>
-        <p class="intro">[Two or three of George's views on engineering and managing people]</p>
-
         <h3 class="sub">Experience</h3>
         <ul class="rows">
           <li><p class="meta">April 2026 to now</p><div><h4>Senior Engineering Manager, Faire</h4><p>I manage the six-person Agentic Foundations pod. I wrote the company strategy for AI in engineering, covering what to build, wrap or buy, and led the program that keeps AI spending under control.</p></div></li>
@@ -227,66 +236,45 @@
         <h3 class="sub">Tools</h3>
         <p class="intro">Kotlin, Python, TypeScript, Groovy, SQL and C#. Gradle, Bazel, Buildkite and Jenkins. Kubernetes, Argo Rollouts, AWS, Terraform and Datadog. MCP, agent orchestration and LLM evaluation.</p>
 
-        <p class="next"><a href="#games">Next: Games</a></p>
-      </section>
-
-      <!-- TODO(George): replace the bracketed entries in Games, Movies, Music and Kerala. -->
-      <section id="games" tabindex="-1" aria-labelledby="games-title">
-        <h2 id="games-title">Games</h2>
-        <ul class="picks">
-          <li><h3>[Game one]</h3><p>[Why it stuck]</p></li>
-          <li><h3>[Game two]</h3><p>[Why it stuck]</p></li>
-          <li><h3>[Game three]</h3><p>[Why it stuck]</p></li>
-        </ul>
-        <p class="next"><a href="#movies">Next: Movies</a></p>
-      </section>
-
-      <section id="movies" tabindex="-1" aria-labelledby="movies-title">
-        <h2 id="movies-title">Movies</h2>
-        <ul class="picks">
-          <li><h3>[Movie one]</h3><p>[Year, director and why you like it]</p></li>
-          <li><h3>[Movie two]</h3><p>[Year, director and why you like it]</p></li>
-          <li><h3>[Movie three]</h3><p>[Year, director and why you like it]</p></li>
-        </ul>
-        <p class="next"><a href="#music">Next: Music</a></p>
-      </section>
-
-      <section id="music" tabindex="-1" aria-labelledby="music-title">
-        <h2 id="music-title">Music</h2>
-        <ul class="picks">
-          <li><h3>[Album or artist one]</h3><p>[Why you play it]</p></li>
-          <li><h3>[Album or artist two]</h3><p>[Why you play it]</p></li>
-          <li><h3>[Album or artist three]</h3><p>[Why you play it]</p></li>
-        </ul>
-        <p class="next"><a href="#reading">Next: Reading about AI</a></p>
+        <p class="next"><a href="#reading">Next: Reading and writing</a></p>
       </section>
 
       <!-- Starter picks, not yet confirmed by George. -->
       <section id="reading" tabindex="-1" aria-labelledby="reading-title">
-        <h2 id="reading-title">Reading about AI</h2>
-        <p class="intro">Articles worth your time if you build with agents, or are about to.</p>
+        <h2 id="reading-title">Reading and writing</h2>
+
+        <!-- TODO(George): your blog posts, with links. -->
+        <h3 class="sub">My blog</h3>
         <ul class="picks">
-          <li><h3><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a></h3><p>Anthropic, December 2024. Start with simple patterns, and add complexity only when it measurably helps.</p></li>
-          <li><h3><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Long-running agents</a></h3><p>Addy Osmani, April 2026. How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></li>
-          <li><h3><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">The lethal trifecta for AI agents</a></h3><p>Simon Willison, June 2025. Private data, untrusted content and a way to send things out. An agent with all three can be tricked into leaking.</p></li>
-          <li><h3><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer">Measuring AI ability to complete long software tasks</a></h3><p>METR, March 2025. Measures progress by how long a task an agent can finish. The page links to newer results.</p></li>
-          <li><h3><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Faire's agentic development culture</a></h3><p>Luke Bjerring, August 2026. How the company I work for is changing the way it writes software.</p></li>
+          <li class="draft"><h4>Your first post</h4><p>Placeholder. A line on what the post is about, and a link.</p></li>
+          <li class="draft"><h4>Your second post</h4><p>Placeholder. A line on what the post is about, and a link.</p></li>
         </ul>
-        <p class="next"><a href="#kerala">Next: Kerala</a></p>
+
+        <h3 class="sub">Articles on AI</h3>
+        <p class="intro">Worth your time if you build with agents, or are about to.</p>
+        <ul class="picks">
+          <li><h4><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a></h4><p>Anthropic, December 2024. Start with simple patterns, and add complexity only when it measurably helps.</p></li>
+          <li><h4><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Long-running agents</a></h4><p>Addy Osmani, April 2026. How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></li>
+          <li><h4><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">The lethal trifecta for AI agents</a></h4><p>Simon Willison, June 2025. Private data, untrusted content and a way to send things out. An agent with all three can be tricked into leaking.</p></li>
+          <li><h4><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer">Measuring AI ability to complete long software tasks</a></h4><p>METR, March 2025. Measures progress by how long a task an agent can finish. The page links to newer results.</p></li>
+          <li><h4><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Faire's agentic development culture</a></h4><p>Luke Bjerring, August 2026. How the company I work for is changing the way it writes software.</p></li>
+        </ul>
+        <p class="next"><a href="#side-projects">Next: Side projects</a></p>
       </section>
 
-      <section id="kerala" tabindex="-1" aria-labelledby="kerala-title">
-        <h2 id="kerala-title">Kerala</h2>
-        <p class="intro">I'm from Kerala, on India's southwest coast, and I speak Malayalam. I studied computer science at NIT Calicut before moving to Canada for my master's at Waterloo, where I still live.</p>
+      <!-- TODO(George): one to three free-time projects, with links or pictures. -->
+      <section id="side-projects" tabindex="-1" aria-labelledby="side-projects-title">
+        <h2 id="side-projects-title">Side projects</h2>
+        <p class="intro">Things I build in my free time.</p>
         <ul class="picks">
-          <li><h3>[A story from Kerala]</h3><p>[A place, a dish, a person or a memory, in a few sentences]</p></li>
+          <li class="draft"><h3>Your first project</h3><p>Placeholder. What it does, why you made it and what it's built with, plus a link or a picture.</p></li>
+          <li class="draft"><h3>Your second project</h3><p>Placeholder. What it does, why you made it and what it's built with, plus a link or a picture.</p></li>
+          <li class="draft"><h3>Your third project</h3><p>Placeholder. What it does, why you made it and what it's built with, plus a link or a picture.</p></li>
         </ul>
         <p class="next"><a href="#work">Next: Work</a></p>
       </section>
 
     </main>
-
-    </div>
   </div>
 
   <footer id="contact" aria-label="Contact">
