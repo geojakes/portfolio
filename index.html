@@ -7,7 +7,7 @@
   <meta name="description" content="George Jacob is a Senior Engineering Manager at Faire who architects developer-productivity platforms — autonomous coding agents, cloud dev environments, and continuous deployment — and the teams that build them.">
   <meta name="author" content="George Jacob">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#56230f">
   <link rel="canonical" href="https://georgejacob.ca/">
 
   <!-- Open Graph -->
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://georgejacob.ca/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The sentence that opens georgejacob.ca, beside a portrait of George Jacob">
+  <meta property="og:image:alt" content="A stack of labelled VHS tapes, Work, Games, Movies, Music, Reading and Kerala, beside the name George Jacob">
   <meta property="og:url" content="https://georgejacob.ca/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="en_CA">
@@ -29,7 +29,7 @@
   <meta name="twitter:title" content="George Jacob — Engineering Leader &amp; Platform Engineer">
   <meta name="twitter:description" content="Senior Engineering Manager at Faire. I architect developer-productivity platforms — from autonomous coding agents to cloud dev environments — and the teams that build them.">
   <meta name="twitter:image" content="https://georgejacob.ca/assets/og-image.jpg">
-  <meta name="twitter:image:alt" content="The sentence that opens georgejacob.ca, beside a portrait of George Jacob">
+  <meta name="twitter:image:alt" content="A stack of labelled VHS tapes, Work, Games, Movies, Music, Reading and Kerala, beside the name George Jacob">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -124,14 +124,14 @@
         "isPartOf": { "@id": "https://georgejacob.ca/#website" },
         "about": { "@id": "https://georgejacob.ca/#person" },
         "mainEntity": { "@id": "https://georgejacob.ca/#person" },
-        "dateModified": "2026-12-26T01:30:00-05:00",
+        "dateModified": "2026-12-27T01:00:00-05:00",
         "inLanguage": "en"
       }
     ]
   }
   </script>
 
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/schibsted-grotesk.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo.woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 
   <!-- Picks the open part before first paint. Without script, every part is shown. -->
@@ -146,138 +146,148 @@
 </head>
 <body>
 
-  <header>
-    <div class="bar">
-      <p>George Jacob, Senior Engineering Manager at Faire</p>
-      <ul>
-        <li><a href="/assets/George_Jacob_Resume.pdf" download>Resume</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <nav class="sentence" id="sentence" aria-label="Parts of the site">
-      <h1>I'm George Jacob, an engineering manager.</h1>
-      I <a href="#work">build coding agents</a>, <a href="#games">play games</a>, <a href="#movies">watch movies</a>, <a href="#music">listen to music</a> and <a href="#reading">read about AI</a>. I'm from <a href="#kerala">Kerala</a>.
-    </nav>
+  <header class="bar">
+    <h1>George Jacob, Senior Engineering Manager at Faire</h1>
+    <ul>
+      <li><a href="/assets/George_Jacob_Resume.pdf" download>Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </header>
 
-  <main>
+  <div class="deck">
+    <nav class="tapes" aria-label="Parts of the site">
+      <a class="tape tape--work" href="#work"><span class="tape__label"><span class="tape__title">Work</span> <span class="tape__note">2018 to now</span></span></a>
+      <a class="tape tape--games" href="#games"><span class="tape__label"><span class="tape__title">Games</span></span></a>
+      <a class="tape tape--movies" href="#movies"><span class="tape__label"><span class="tape__title">Movies</span></span></a>
+      <a class="tape tape--music" href="#music"><span class="tape__label"><span class="tape__title">Music</span></span></a>
+      <a class="tape tape--reading" href="#reading"><span class="tape__label"><span class="tape__title">Reading</span> <span class="tape__note">On AI</span></span></a>
+      <a class="tape tape--kerala" href="#kerala"><span class="tape__label"><span class="tape__title">Kerala</span> <span class="tape__note">Where I'm from</span></span></a>
+    </nav>
 
-    <section id="work" tabindex="-1" aria-labelledby="work-title">
-      <h2 class="title" id="work-title">Work</h2>
-      <div class="lead">
-        <div>
-          <p class="intro">I'm a Senior Engineering Manager at Faire. I lead the team that builds coding agents for our engineers, and I've spent most of my career making software faster to build and ship.</p>
-          <ul class="facts">
-            <li><strong>98%</strong> of Faire services on continuous deployment</li>
-            <li><strong>40%</strong> faster monorepo builds</li>
-            <li><strong>Minutes</strong> to onboard, down from days, with cloud dev environments</li>
-          </ul>
+    <div>
+      <p class="osd" aria-hidden="true"><span>PLAY<svg viewBox="0 0 10 10"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></svg></span><span id="counter">0:00:00</span></p>
+
+    <main>
+
+      <section id="work" tabindex="-1" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <div class="lead">
+          <div>
+            <p class="intro">I'm a Senior Engineering Manager at Faire. I lead the team that builds coding agents for our engineers, and I've spent most of my career making software faster to build and ship.</p>
+            <ul class="facts">
+              <li><strong>98%</strong> of Faire services on continuous deployment</li>
+              <li><strong>40%</strong> faster monorepo builds</li>
+              <li><strong>Minutes</strong> to onboard, down from days, with cloud dev environments</li>
+            </ul>
+          </div>
+          <img src="/assets/george-jacob-420.jpg" width="420" height="420" alt="Portrait of George Jacob, Senior Engineering Manager at Faire">
         </div>
-        <img src="/assets/george-jacob-420.jpg" width="420" height="420" alt="Portrait of George Jacob, Senior Engineering Manager at Faire">
-      </div>
 
-      <h2>Projects</h2>
-      <ul class="rows">
-        <li>
-          <h3>Samurai</h3>
-          <p>Faire's in-house coding agent. It runs engineering tasks on its own, in the background, across repositories, and it isn't tied to one AI vendor. I designed it, then set the plan for moving to vendor tools as they matured. <a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Read about it on Faire's engineering blog</a></p>
-        </li>
-        <li>
-          <h3>Agent runtime</h3>
-          <p>A command-line runtime I wrote from scratch, in Python, to run coding agents inside sandboxes. It has layered tool permissions, interchangeable model backends over MCP, resumable sessions and structured streaming output.</p>
-        </li>
-        <li>
-          <h3>Continuous deployment</h3>
-          <p>I took an inherited tool to general availability and doubled how often each service deploys. It has a Kotlin configuration language for service owners, Argo Rollouts, and automated checks across Europe and North America.</p>
-        </li>
-        <li>
-          <h3>Cloud dev environments</h3>
-          <p>Isolated cloud machines with editor integration, rolled out across several engineering orgs. I also built the command-line tool that manages them and backs up unfinished work. The pilot returned about three times its cost.</p>
-        </li>
-        <li>
-          <h3>Build plugin</h3>
-          <p>An in-house plugin I took over and redesigned. About 30% of backend engineers adopted it, and monorepo build times dropped 40%.</p>
-        </li>
-        <li>
-          <h3>HoloLens surgery framework</h3>
-          <p>Mixed-reality software, in C# and Unity, that gives surgeons live 3D guidance during breast cancer operations.</p>
-        </li>
-      </ul>
+        <h3 class="sub">Projects</h3>
+        <ul class="rows">
+          <li>
+            <h4>Samurai</h4>
+            <p>Faire's in-house coding agent. It runs engineering tasks on its own, in the background, across repositories, and it isn't tied to one AI vendor. I designed it, then set the plan for moving to vendor tools as they matured. <a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Read about it on Faire's engineering blog</a></p>
+          </li>
+          <li>
+            <h4>Agent runtime</h4>
+            <p>A command-line runtime I wrote from scratch, in Python, to run coding agents inside sandboxes. It has layered tool permissions, interchangeable model backends over MCP, resumable sessions and structured streaming output.</p>
+          </li>
+          <li>
+            <h4>Continuous deployment</h4>
+            <p>I took an inherited tool to general availability and doubled how often each service deploys. It has a Kotlin configuration language for service owners, Argo Rollouts, and automated checks across Europe and North America.</p>
+          </li>
+          <li>
+            <h4>Cloud dev environments</h4>
+            <p>Isolated cloud machines with editor integration, rolled out across several engineering orgs. I also built the command-line tool that manages them and backs up unfinished work. The pilot returned about three times its cost.</p>
+          </li>
+          <li>
+            <h4>Build plugin</h4>
+            <p>An in-house plugin I took over and redesigned. About 30% of backend engineers adopted it, and monorepo build times dropped 40%.</p>
+          </li>
+          <li>
+            <h4>HoloLens surgery framework</h4>
+            <p>Mixed-reality software, in C# and Unity, that gives surgeons live 3D guidance during breast cancer operations.</p>
+          </li>
+        </ul>
 
-      <!-- TODO(George): two or three views on engineering and managing people, in your words. -->
-      <h2>How I think</h2>
-      <p class="intro">[Two or three of George's views on engineering and managing people]</p>
+        <!-- TODO(George): two or three views on engineering and managing people, in your words. -->
+        <h3 class="sub">How I think</h3>
+        <p class="intro">[Two or three of George's views on engineering and managing people]</p>
 
-      <h2>Experience</h2>
-      <ul class="rows">
-        <li><p class="meta">April 2026 to now</p><div><h3>Senior Engineering Manager, Faire</h3><p>I manage the six-person Agentic Foundations pod. I wrote the company strategy for AI in engineering, covering what to build, wrap or buy, and led the program that keeps AI spending under control.</p></div></li>
-        <li><p class="meta">February 2021 to April 2026</p><div><h3>Staff Software Engineer, Faire</h3><p>Continuous deployment, cloud dev environments, build tooling and the agent runtime.</p></div></li>
-        <li><p class="meta">February 2018 to December 2020</p><div><h3>Software Engineer, Magnet Forensics</h3><p>I cut product build times by 66% and designed the checks installers went through before release.</p></div></li>
-        <li><p class="meta">2016 to 2018</p><div><h3>M.A.Sc., University of Waterloo</h3><p>Electrical and Computer Engineering</p></div></li>
-        <li><p class="meta">2011 to 2015</p><div><h3>B.Tech, NIT Calicut</h3><p>Computer Science and Engineering</p></div></li>
-      </ul>
+        <h3 class="sub">Experience</h3>
+        <ul class="rows">
+          <li><p class="meta">April 2026 to now</p><div><h4>Senior Engineering Manager, Faire</h4><p>I manage the six-person Agentic Foundations pod. I wrote the company strategy for AI in engineering, covering what to build, wrap or buy, and led the program that keeps AI spending under control.</p></div></li>
+          <li><p class="meta">February 2021 to April 2026</p><div><h4>Staff Software Engineer, Faire</h4><p>Continuous deployment, cloud dev environments, build tooling and the agent runtime.</p></div></li>
+          <li><p class="meta">February 2018 to December 2020</p><div><h4>Software Engineer, Magnet Forensics</h4><p>I cut product build times by 66% and designed the checks installers went through before release.</p></div></li>
+          <li><p class="meta">2016 to 2018</p><div><h4>M.A.Sc., University of Waterloo</h4><p>Electrical and Computer Engineering</p></div></li>
+          <li><p class="meta">2011 to 2015</p><div><h4>B.Tech, NIT Calicut</h4><p>Computer Science and Engineering</p></div></li>
+        </ul>
 
-      <h2>Tools</h2>
-      <p class="intro">Kotlin, Python, TypeScript, Groovy, SQL and C#. Gradle, Bazel, Buildkite and Jenkins. Kubernetes, Argo Rollouts, AWS, Terraform and Datadog. MCP, agent orchestration and LLM evaluation.</p>
+        <h3 class="sub">Tools</h3>
+        <p class="intro">Kotlin, Python, TypeScript, Groovy, SQL and C#. Gradle, Bazel, Buildkite and Jenkins. Kubernetes, Argo Rollouts, AWS, Terraform and Datadog. MCP, agent orchestration and LLM evaluation.</p>
 
-      <p class="next">I also <a href="#reading">read about AI</a>.</p>
-    </section>
+        <p class="next"><a href="#games">Next: Games</a></p>
+      </section>
 
-    <!-- TODO(George): replace the bracketed entries in Games, Movies, Music and Kerala. -->
-    <section id="games" tabindex="-1" aria-labelledby="games-title">
-      <h2 class="title" id="games-title">Games</h2>
-      <ul class="picks">
-        <li><h3>[Game one]</h3><p>[Why it stuck]</p></li>
-        <li><h3>[Game two]</h3><p>[Why it stuck]</p></li>
-        <li><h3>[Game three]</h3><p>[Why it stuck]</p></li>
-      </ul>
-      <p class="next">I also <a href="#movies">watch movies</a>.</p>
-    </section>
+      <!-- TODO(George): replace the bracketed entries in Games, Movies, Music and Kerala. -->
+      <section id="games" tabindex="-1" aria-labelledby="games-title">
+        <h2 id="games-title">Games</h2>
+        <ul class="picks">
+          <li><h3>[Game one]</h3><p>[Why it stuck]</p></li>
+          <li><h3>[Game two]</h3><p>[Why it stuck]</p></li>
+          <li><h3>[Game three]</h3><p>[Why it stuck]</p></li>
+        </ul>
+        <p class="next"><a href="#movies">Next: Movies</a></p>
+      </section>
 
-    <section id="movies" tabindex="-1" aria-labelledby="movies-title">
-      <h2 class="title" id="movies-title">Movies</h2>
-      <ul class="picks">
-        <li><h3>[Movie one]</h3><p>[Year, director and why you like it]</p></li>
-        <li><h3>[Movie two]</h3><p>[Year, director and why you like it]</p></li>
-        <li><h3>[Movie three]</h3><p>[Year, director and why you like it]</p></li>
-      </ul>
-      <p class="next">I also <a href="#music">listen to music</a>.</p>
-    </section>
+      <section id="movies" tabindex="-1" aria-labelledby="movies-title">
+        <h2 id="movies-title">Movies</h2>
+        <ul class="picks">
+          <li><h3>[Movie one]</h3><p>[Year, director and why you like it]</p></li>
+          <li><h3>[Movie two]</h3><p>[Year, director and why you like it]</p></li>
+          <li><h3>[Movie three]</h3><p>[Year, director and why you like it]</p></li>
+        </ul>
+        <p class="next"><a href="#music">Next: Music</a></p>
+      </section>
 
-    <section id="music" tabindex="-1" aria-labelledby="music-title">
-      <h2 class="title" id="music-title">Music</h2>
-      <ul class="picks">
-        <li><h3>[Album or artist one]</h3><p>[Why you play it]</p></li>
-        <li><h3>[Album or artist two]</h3><p>[Why you play it]</p></li>
-        <li><h3>[Album or artist three]</h3><p>[Why you play it]</p></li>
-      </ul>
-      <p class="next">I also <a href="#reading">read about AI</a>.</p>
-    </section>
+      <section id="music" tabindex="-1" aria-labelledby="music-title">
+        <h2 id="music-title">Music</h2>
+        <ul class="picks">
+          <li><h3>[Album or artist one]</h3><p>[Why you play it]</p></li>
+          <li><h3>[Album or artist two]</h3><p>[Why you play it]</p></li>
+          <li><h3>[Album or artist three]</h3><p>[Why you play it]</p></li>
+        </ul>
+        <p class="next"><a href="#reading">Next: Reading about AI</a></p>
+      </section>
 
-    <!-- Starter picks, not yet confirmed by George. -->
-    <section id="reading" tabindex="-1" aria-labelledby="reading-title">
-      <h2 class="title" id="reading-title">Reading about AI</h2>
-      <p class="intro">Articles worth your time if you build with agents, or are about to.</p>
-      <ul class="picks">
-        <li><h3><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a></h3><p>Anthropic, December 2024. Start with simple patterns, and add complexity only when it measurably helps.</p></li>
-        <li><h3><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Long-running agents</a></h3><p>Addy Osmani, April 2026. How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></li>
-        <li><h3><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">The lethal trifecta for AI agents</a></h3><p>Simon Willison, June 2025. Private data, untrusted content and a way to send things out. An agent with all three can be tricked into leaking.</p></li>
-        <li><h3><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer">Measuring AI ability to complete long software tasks</a></h3><p>METR, March 2025. Measures progress by how long a task an agent can finish. The page links to newer results.</p></li>
-        <li><h3><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Faire's agentic development culture</a></h3><p>Luke Bjerring, August 2026. How the company I work for is changing the way it writes software.</p></li>
-      </ul>
-      <p class="next">I'm from <a href="#kerala">Kerala</a>.</p>
-    </section>
+      <!-- Starter picks, not yet confirmed by George. -->
+      <section id="reading" tabindex="-1" aria-labelledby="reading-title">
+        <h2 id="reading-title">Reading about AI</h2>
+        <p class="intro">Articles worth your time if you build with agents, or are about to.</p>
+        <ul class="picks">
+          <li><h3><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a></h3><p>Anthropic, December 2024. Start with simple patterns, and add complexity only when it measurably helps.</p></li>
+          <li><h3><a href="https://addyosmani.com/blog/long-running-agents" target="_blank" rel="noopener noreferrer">Long-running agents</a></h3><p>Addy Osmani, April 2026. How agents keep going for hours or days: state kept outside the model, recovery from failure, and clean handoffs.</p></li>
+          <li><h3><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener noreferrer">The lethal trifecta for AI agents</a></h3><p>Simon Willison, June 2025. Private data, untrusted content and a way to send things out. An agent with all three can be tricked into leaking.</p></li>
+          <li><h3><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener noreferrer">Measuring AI ability to complete long software tasks</a></h3><p>METR, March 2025. Measures progress by how long a task an agent can finish. The page links to newer results.</p></li>
+          <li><h3><a href="https://craft.faire.com/faires-agentic-development-culture-7aeb03f04bcb" target="_blank" rel="noopener noreferrer">Faire's agentic development culture</a></h3><p>Luke Bjerring, August 2026. How the company I work for is changing the way it writes software.</p></li>
+        </ul>
+        <p class="next"><a href="#kerala">Next: Kerala</a></p>
+      </section>
 
-    <section id="kerala" tabindex="-1" aria-labelledby="kerala-title">
-      <h2 class="title" id="kerala-title">Kerala</h2>
-      <p class="intro">I'm from Kerala, on India's southwest coast, and I speak Malayalam. I studied computer science at NIT Calicut before moving to Canada for my master's at Waterloo, where I still live.</p>
-      <ul class="picks">
-        <li><h3>[A story from Kerala]</h3><p>[A place, a dish, a person or a memory, in a few sentences]</p></li>
-      </ul>
-      <p class="next">These days I <a href="#work">build coding agents</a>.</p>
-    </section>
+      <section id="kerala" tabindex="-1" aria-labelledby="kerala-title">
+        <h2 id="kerala-title">Kerala</h2>
+        <p class="intro">I'm from Kerala, on India's southwest coast, and I speak Malayalam. I studied computer science at NIT Calicut before moving to Canada for my master's at Waterloo, where I still live.</p>
+        <ul class="picks">
+          <li><h3>[A story from Kerala]</h3><p>[A place, a dish, a person or a memory, in a few sentences]</p></li>
+        </ul>
+        <p class="next"><a href="#work">Next: Work</a></p>
+      </section>
 
-  </main>
+    </main>
+
+    </div>
+  </div>
 
   <footer id="contact" aria-label="Contact">
     <p>George Jacob, Waterloo, Ontario</p>
