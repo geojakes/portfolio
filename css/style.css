@@ -905,3 +905,7 @@ footer .at {
     padding-top: 100px;
   }
 }
+
+.arts i {
+  display: inline-block;
+}
