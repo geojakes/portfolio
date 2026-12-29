@@ -1023,9 +1023,6 @@ footer .at {
     transform: translateX(calc(-100% - 16px));
   }
 }
-.arts i {
-  white-space: nowrap;
-}
 
 .lost {
   min-height: 100vh;
