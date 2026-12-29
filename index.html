@@ -200,24 +200,28 @@
               >
             </p>
             <div class="try">
-              <button id="knock" class="act">Knock a mirror out of line</button>
+              <button id="knock" class="act">Break the test</button>
               <ol class="steps" id="steps">
-                <li>Detect</li>
-                <li>Isolate</li>
-                <li>Try</li>
-                <li>Verify</li>
+                <li>Read failure</li>
+                <li>Find cause</li>
+                <li>Try a fix</li>
+                <li>Run test</li>
               </ol>
               <p id="log" class="log" aria-live="polite">
-                Then watch a small agent work out which one moved, and fix it.
+                The light has to reach the slot. When it can’t, a small agent finds out why and fixes it.
               </p>
             </div>
             <p class="note">A small search running in your browser. It is not Samurai.</p>
           </div>
-          <div class="stage" data-s="agent"></div>
+          <div class="stage" data-s="agent"><span class="lab lt">Test passing</span></div>
         </article>
 
         <article class="ch runtime flip">
-          <div class="stage" data-s="ring"><span class="lab lr">Sandbox</span></div>
+          <div class="stage" data-s="ring">
+            <span class="lab port port-read">Read files</span><span class="lab port port-test">Run tests</span
+            ><span class="lab port port-del">Delete files</span
+            ><span class="lab port port-pr">Open a pull request</span>
+          </div>
           <div class="copy">
             <h3>Agent runtime</h3>
             <p class="big">
@@ -225,9 +229,17 @@
               what they can do.
             </p>
             <p>It has interchangeable model backends over MCP, resumable sessions and structured streaming output.</p>
-            <div class="try">
-              <button id="gate" class="act">Lock the sandbox</button>
-            </div>
+          </div>
+          <div class="perms">
+            <fieldset class="perm">
+              <legend>What can the agent do?</legend>
+              <label><input type="checkbox" data-tool="read" checked />Read files</label>
+              <label><input type="checkbox" data-tool="test" checked />Run tests</label>
+              <label><input type="checkbox" data-tool="pr" checked />Open a pull request</label>
+              <label><input type="checkbox" data-tool="del" />Delete files</label>
+            </fieldset>
+            <p id="allowed" class="log" aria-live="polite">Only the tools you allow can reach outside the sandbox.</p>
+            <p class="note">A simple picture of tool permissions, with example tools.</p>
           </div>
         </article>
 

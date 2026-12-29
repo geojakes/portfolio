@@ -37,7 +37,7 @@
     race,
     fan,
     end,
-    gate = false,
+    can = { read: true, test: true, pr: true, del: false },
     roll = 98,
     path,
     sTot,
@@ -144,13 +144,18 @@
     enter(r, q[0][0]);
     chain(seq, [cur, ...q.slice(1)], small ? 26 : 40, { id: 'a' });
     const goal = [q[4][0], q[5][1] - 14];
+    {
+      const t = $('.lt');
+      t.style.left = goal[0] - r.x + bw * 1.5 + 76 + 'px';
+      t.style.top = goal[1] - r.y - 11 + 'px';
+    }
     seq.push({ op: 'hole', x: goal[0], y: goal[1], n: [0, -1], half: bw * 1.5 });
     seq.filter((e) => e.id === 'a4')[0].to = goal;
     for (const s of [-1, 1]) part(6, goal[0] + s * (bw * 1.5 + 32), goal[1], 30, 2.5, 0);
     cur = q[5];
     /* sandbox ring */
     r = S.ring;
-    const R = Math.min(r.w, r.h) * (small ? 0.44 : 0.43),
+    const R = small ? Math.min(r.w * 0.245, r.h * 0.4) : Math.min(r.w * 0.33, r.h * 0.4),
       c = [r.x + r.w * 0.5, r.y + r.h * 0.5],
       n = 11,
       al = (9 * Math.PI) / 11;
@@ -173,7 +178,21 @@
       a: bend([c[0], 0], P[0], P[1]),
       part: part(1, P[0][0], P[0][1] - 1, bw * 1.8, 9, 0),
     });
-    for (let k = 1; k < n; k++) mirror(seq, P[k - 1], P[k], P[k + 1], bw * 1.7);
+    const ports = { 2: 'read', 9: 'test', 3: 'del' };
+    for (let k = 1; k < n; k++) {
+      const e = mirror(seq, P[k - 1], P[k], P[k + 1], bw * 1.7);
+      if (!ports[k]) continue;
+      /* an open port lets part of the beam out to its tool; a closed one stays a mirror */
+      const o = norm(P[k][0] - c[0], P[k][1] - c[1]),
+        len = small ? 30 : 58,
+        q = [P[k][0] + o[0] * len, P[k][1] + o[1] * len];
+      e.tool = ports[k];
+      e.tip = q;
+      e.lamp = part(1, q[0] + o[0] * 4, q[1] + o[1] * 4, 4, small ? 9 : 13, Math.atan2(o[1], o[0]));
+      const t = $('.port-' + e.tool);
+      t.style.left = Math.max(38, Math.min(r.w - 42, q[0] - r.x + (small ? o[0] * 16 : 0))) + 'px';
+      t.style.top = q[1] - r.y + (o[1] < 0 ? (small ? -34 : -44) : small ? 14 : 22) + 'px';
+    }
     const trap = [];
     for (let k = n; k < 33; k++) {
       const i = norm(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]),
@@ -315,7 +334,9 @@
     cnt = 0,
     dirty = true,
     light = { page: 1, end: 1 },
-    over = null;
+    over = null,
+    tested = 0,
+    passing = true;
   const seg = (ax, ay, bx, by, sa, sb, w, wd, k = 0) => {
     if (cnt >= NMAX) return;
     buf.set([ax, ay, bx, by, sa, sb, w, wd, k], cnt++ * F);
@@ -426,10 +447,15 @@
           continue;
         }
         put(q);
+        if (opt.draw && e.op === 'hole') tested++;
         if (opt.draw && e.part) e.part.lit += w / N;
         if (e.op === 'mirror') {
           d = refl(d, n);
           if (k && !e.mark && list === seq && marked) k = 0;
+          if (e.tool && opt.draw && can[e.tool] && i % 3 === 0) {
+            seg(p[0], p[1], e.tip[0], e.tip[1], s, s + 60, w * lum * 1.6, 1.5);
+            e.lamp.lit += (w * 3.6) / N;
+          }
           if (e.mark) {
             marked = 1;
             w = Math.min(1, w / 0.62);
@@ -437,7 +463,7 @@
           }
         } else if (e.op === 'bend') d = spin(d, e.a);
         else if (e.op === 'gate') {
-          if (gate && !opt.nominal) {
+          if (!can.pr && !opt.nominal) {
             d = refl(d, [0, 1]);
             d = norm(e.trap[0].x * 0 + (e.trap[1].x - e.x), e.trap[1].y - e.y);
             w *= 0.27;
@@ -487,7 +513,11 @@
   }
   function retrace() {
     cnt = 0;
+    tested = 0;
     parts.forEach((p) => (p.lit = 0));
+    for (const e of seq)
+      if (e.tool) e.part.type = can[e.tool] ? 1 : 0;
+      else if (e.op === 'gate') e.part.type = can.pr ? 1 : 0;
     fan.w = 0;
     let a = 0,
       b = 0;
@@ -519,6 +549,13 @@
     for (const g of ghosts)
       for (let k = 1; k < g.p.length; k++)
         seg(g.p[k - 1][0], g.p[k - 1][1], g.p[k][0], g.p[k][1], 0, 0, g.life * 0.8, 1.6, 2);
+    const ok = tested > N * 0.9;
+    if (ok !== passing) {
+      passing = ok;
+      const t = $('.lt');
+      t.textContent = ok ? 'Test passing' : 'Test failing';
+      t.classList.toggle('bad', !ok);
+    }
     dirty = false;
   }
 
@@ -575,7 +612,7 @@
     for (const id of bad) {
       const e = mirrorsById(id);
       step(1);
-      log('Light lost. Checking each mirror in turn.');
+      log('The test fails. Checking each step for the cause.');
       await wait(650);
       if (me !== job) return;
       step(2);
@@ -589,7 +626,7 @@
           tries++;
           ghosts.push({ p: m.pts, life: 1 });
           dirty = true;
-          log(`Attempt ${tries}: missed by ${m.miss < 10 ? m.miss.toFixed(1) : Math.round(m.miss)} pixels.`);
+          log(`Fix ${tries}: still failing, off by ${m.miss < 10 ? m.miss.toFixed(1) : Math.round(m.miss)} pixels.`);
           await wait(105);
           if (me !== job) return;
           if (m.miss < bm) {
@@ -609,7 +646,7 @@
     }
     dirty = true;
     $('#knock').disabled = false;
-    log(`Fixed in ${tries} attempts. The light is back.`);
+    log(`Fixed. The test passes after ${tries} tries.`);
     setTimeout(() => me === job && step(-1), 1800);
     pulse();
   }
@@ -617,7 +654,7 @@
   $('#knock').onclick = () => {
     const id = 'a' + [2, 1, 3][knockN++ % 3];
     job++;
-    log('A mirror has moved.');
+    log('Something moved, and the test broke.');
     ease(id, (knockN % 2 ? 1 : -1) * (0.2 + Math.random() * 0.16), 420).then(repair);
   };
   $$('.p').forEach((el) => {
@@ -692,17 +729,27 @@
       }
     });
   }
-  const setGate = (v) => {
-    gate = v;
-    const g = $('#gate');
-
-    g.textContent = gate ? 'Unlock the sandbox' : 'Lock the sandbox';
+  const TOOLS = { read: 'read files', test: 'run tests', pr: 'open a pull request', del: 'delete files' };
+  const allow = (k, v, quiet) => {
+    can[k] = v;
     dirty = true;
+    const box = $(`[data-tool=${k}]`);
+    box.checked = v;
+    $('.port-' + k).classList.toggle('shut', !v);
+    if (!quiet)
+      $('#allowed').textContent =
+        k === 'pr' && !v
+          ? 'The agent can keep working, but its work stays in the sandbox.'
+          : `The agent ${v ? 'can now' : 'can no longer'} ${TOOLS[k]}.`;
   };
-  $('#gate').onclick = () => setGate(!gate);
+  $$('[data-tool]').forEach((b) => {
+    b.onchange = () => allow(b.dataset.tool, b.checked);
+    allow(b.dataset.tool, can[b.dataset.tool], true);
+  });
+  /* scrolling away restores the beam, so the rest of the page is never left dark */
   new IntersectionObserver((es) =>
     es.forEach((e) => {
-      if (!e.isIntersecting && gate) setGate(false);
+      if (!e.isIntersecting && !can.pr) allow('pr', true);
     }),
   ).observe($('.runtime'));
   const also = $('.also');
