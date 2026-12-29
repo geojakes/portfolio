@@ -3,7 +3,7 @@
  *
  * layout()  reads the .stage boxes and lists, in order, every optic the light meets.
  * trace()   follows one ray through that list. 84 rays make the beam.
- * repair()  is the small agent: it finds a mirror that has moved and searches for the angle that works.
+ * grow()    says how much of a stop's picture to show. Each one plays when it comes into view.
  * frame()   draws rays, blur, page background and optics with WebGL2.
  *
  * Without WebGL2 the page shows its plain version (class "no-gl" on <html>).
@@ -29,22 +29,8 @@
     TAU = Math.PI * 2,
     clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
     mix = (a, b, t) => a + (b - a) * t;
-  let W,
-    H,
-    dpr,
-    seq,
-    hero,
-    race,
-    fan,
-    end,
-    can = { read: true, test: true, pr: true, del: false },
-    roll = 98,
-    path,
-    sTot,
-    open1,
-    close1,
-    small;
-  const tilt = {}; // id -> radians away from true
+  let W, H, dpr, seq, hero, bars, fans, end, path, open1, close1, small;
+  const t0 = {}; // stage name -> seconds since it came into view
   const parts = []; // things to draw as metal or glass
   const norm = (x, y) => {
     const l = Math.hypot(x, y) || 1;
@@ -83,7 +69,13 @@
     parts.length = 0;
     seq = [];
     const S = {};
-    $$('.stage').forEach((e) => (S[e.dataset.s] = rectOf(e)));
+    $$('.stage').forEach((e) => {
+      S[e.dataset.s] = rectOf(e);
+      const a = e.closest('.stop');
+      S[e.dataset.s].top = a ? rectOf(a).y : 0;
+    });
+    bars = [];
+    fans = {};
     const gx = W - (small ? 15 : Math.max(38, W * 0.035)),
       bw = small ? 7 : 12,
       beam = small ? 4.5 : 7;
@@ -124,158 +116,82 @@
       mirror(seq, a, b, [x, y + 100], bw * 2.2);
       cur = b;
     };
+    /* cross to the next stop in the gap above it; on a phone, run down the right edge beside the text first */
     const enter = (st, x) => {
       if (small) {
         down(gx, cur[1] + 34);
-        down(x, st.y - 8);
-      } else down(x, st.y - Math.min(90, W * 0.06));
+        down(x, st.y - 10);
+      } else down(x, st.top + 6);
     };
-    /* agent: four mirrors and a hole */
+    /* before and after, as two lengths of light drawn to scale */
+    const pair = (k) => {
+      const r = S[k],
+        x = r.x + (small ? 28 : r.w * 0.06),
+        full = r.x + r.w - (small ? 26 : 10) - x;
+      enter(r, x);
+      $$(`[data-s=${k}] .row`).forEach((el, i) => {
+        const q = rectOf(el),
+          y = q.y + q.h - 16,
+          len = (full * el.dataset.len) / 100;
+        seq.push({ op: 'bar', x, y, n: [0, -1], half: 60, len, full, k, part: part(8, x, y, bw, bw, 0) });
+        bars.push({ k, len, full, part: part(i ? 0 : 1, x + len + 5, y, 4, 13, 0) });
+      });
+      cur = [x, r.y + r.h];
+    };
+    /* lines that spread from one point and meet again */
+    const spread = (k, n, half, dark = []) => {
+      const r = S[k],
+        x = small ? W / 2 : k === 'fan' ? cur[0] : r.x + r.w / 2,
+        mid = r.x + r.w / 2;
+      enter(r, x);
+      const g = [x, r.y + (small ? 24 : 10)],
+        out = [x, r.y + r.h - 22],
+        w = small ? r.w - 28 : r.w * half,
+        f = (fans[k] = { g, out, n, cells: [], w: 0, s: 0 });
+      part(3, g[0], g[1], bw * 3, 6, 0);
+      part(2, out[0], out[1], bw * 3, 11, 0);
+      for (let i = 0; i < n; i++) {
+        const cx = mid - w / 2 + (w * (i + 0.5)) / n,
+          y = r.y + r.h * 0.5;
+        f.cells.push({
+          x: cx,
+          y,
+          dark: dark.includes(i),
+          part:
+            n > 20
+              ? part(7, cx, y, small ? 1.1 : 2.2, small ? 9 : 14, 0)
+              : part(2, cx, y, small ? 15 : 24, small ? 6 : 8, 0),
+        });
+      }
+      f.cells
+        .filter((c) => !c.dark)
+        .sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))
+        .forEach((c, i, l) => (c.rank = i / l.length));
+      seq.push({ op: 'fan', x: g[0], y: g[1], n: [0, -1], half: 60, out, f });
+      cur = out;
+    };
+    if (!small) down(gx, rectOf($('.surgery')).y + 6);
+    pair('m1');
+    pair('m2');
+    pair('m3');
+    spread('fan', 100, 0.94, [23, 88]);
+    /* the agent's steps, one below the other on the beam */
     r = S.agent;
-    let px = (u, v) => [r.x + r.w * u, r.y + r.h * v];
-    const q = [
-      [0.72, 0],
-      [0.72, 0.13],
-      [0.12, 0.31],
-      [0.9, 0.55],
-      [0.3, 0.78],
-      [0.3, 1],
-    ].map((p) => px(...p));
-    enter(r, q[0][0]);
-    chain(seq, [cur, ...q.slice(1)], small ? 26 : 40, { id: 'a' });
-    const goal = [q[4][0], q[5][1] - 14];
     {
-      const t = $('.lt');
-      t.style.left = goal[0] - r.x + bw * 1.5 + 76 + 'px';
-      t.style.top = goal[1] - r.y - 11 + 'px';
+      const x = r.x + (small ? 28 : r.w * 0.06);
+      enter(r, x);
+      $$('.steps li').forEach((el) => {
+        const q = rectOf(el);
+        seq.push({ op: 'pass', x, y: q.y + 14, n: [0, -1], half: 60, part: part(1, x, q.y + 14, bw * 1.8, 8, 0) });
+      });
+      cur = [x, r.y + r.h];
     }
-    seq.push({ op: 'hole', x: goal[0], y: goal[1], n: [0, -1], half: bw * 1.5 });
-    seq.filter((e) => e.id === 'a4')[0].to = goal;
-    for (const s of [-1, 1]) part(6, goal[0] + s * (bw * 1.5 + 32), goal[1], 30, 2.5, 0);
-    cur = q[5];
-    /* sandbox ring */
-    r = S.ring;
-    const R = small ? Math.min(r.w * 0.245, r.h * 0.4) : Math.min(r.w * 0.33, r.h * 0.4),
-      c = [r.x + r.w * 0.5, r.y + r.h * 0.5],
-      n = 11,
-      al = (9 * Math.PI) / 11;
-    enter(r, c[0]);
-    const at = (k) => {
-      const t = -Math.PI / 2 + k * al;
-      return [c[0] + R * Math.cos(t), c[1] + R * Math.sin(t)];
-    };
-    const ring = part(4, c[0], c[1], R + 9, 7, 0),
-      P = [];
-    for (let k = 0; k <= 34; k++) P.push(at(k));
-    ring.ring = true;
-    const bend = (a, b, c2) => Math.atan2(c2[1] - b[1], c2[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0]);
-    seq.push({
-      op: 'bend',
-      x: P[0][0],
-      y: P[0][1],
-      n: [0, -1],
-      half: 40,
-      a: bend([c[0], 0], P[0], P[1]),
-      part: part(1, P[0][0], P[0][1] - 1, bw * 1.8, 9, 0),
-    });
-    const ports = { 2: 'read', 9: 'test', 3: 'del' };
-    for (let k = 1; k < n; k++) {
-      const e = mirror(seq, P[k - 1], P[k], P[k + 1], bw * 1.7);
-      if (!ports[k]) continue;
-      /* an open port lets part of the beam out to its tool; a closed one stays a mirror */
-      const o = norm(P[k][0] - c[0], P[k][1] - c[1]),
-        len = small ? 30 : 58,
-        q = [P[k][0] + o[0] * len, P[k][1] + o[1] * len];
-      e.tool = ports[k];
-      e.tip = q;
-      e.lamp = part(1, q[0] + o[0] * 4, q[1] + o[1] * 4, 4, small ? 9 : 13, Math.atan2(o[1], o[0]));
-      const t = $('.port-' + e.tool);
-      t.style.left = Math.max(38, Math.min(r.w - 42, q[0] - r.x + (small ? o[0] * 16 : 0))) + 'px';
-      t.style.top = q[1] - r.y + (o[1] < 0 ? (small ? -34 : -44) : small ? 14 : 22) + 'px';
-    }
-    const trap = [];
-    for (let k = n; k < 33; k++) {
-      const i = norm(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]),
-        t = norm(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]);
-      trap.push({ op: 'mirror', x: P[k][0], y: P[k][1], n: norm(t[0] - i[0], t[1] - i[1]), half: 60 });
-    }
-    seq.push({
-      op: 'gate',
-      x: P[n][0],
-      y: P[n][1],
-      n: [0, -1],
-      half: 40,
-      a: bend(P[n - 1], P[n], [P[n][0], P[n][1] + 100]),
-      trap,
-      part: part(1, P[n][0], P[n][1] + 1, bw * 1.8, 9, 0),
-    });
-    cur = [c[0], P[n][1] + 10];
-    /* one line per percent */
-    r = S.fan;
-    if (small) enter(r, W / 2);
-    const g = [cur[0], r.y + (small ? 24 : 10)],
-      out = [small ? W / 2 : S.race.x + S.race.w * 0.5, r.y + r.h - (small ? 26 : 20)],
-      m = small ? 14 : W * 0.046;
-    fan = { g, out, cells: [] };
-    part(3, g[0], g[1], bw * 3, 6, 0);
-    part(2, out[0], out[1], bw * 3, 11, 0);
-    for (let k = 0; k < 100; k++) {
-      const x = m + ((W - 2 * m) * k) / 99,
-        y = r.y + r.h * (small ? 0.56 : 0.46);
-      fan.cells.push({ x, y, dark: k === 23 || k === 88, part: part(7, x, y, small ? 1.1 : 2.2, small ? 9 : 14, 0) });
-    }
-    const near = fan.cells.filter((c) => !c.dark).sort((a, b) => Math.abs(a.x - g[0]) - Math.abs(b.x - g[0]));
-    near.forEach((c, i) => (c.rank = i + 1));
-    seq.push({ op: 'fan', x: g[0], y: g[1], n: [0, -1], half: 60, out });
-    cur = out;
-    /* five passes against three */
-    r = S.race;
-    const mx = small ? W / 2 : r.x + r.w * 0.5;
-    if (small) enter(r, mx);
-    const y0 = r.y + 26,
-      pw = small ? r.w * 0.36 : r.w * 0.4,
-      ph = (r.h - 80) / 5,
-      lane = (s, k) => {
-        const p = [[mx, y0]];
-        for (let j = 1; j <= k; j++) p.push([mx + s * (22 + (j % 2 ? pw : 0)), y0 + ph * j]);
-        return p;
-      };
-    const LA = lane(-1, 5),
-      LB = lane(1, 3),
-      la = [],
-      lb = [];
-    /* make the first pass as long as the others by starting it from the splitter edge */
-    mirror(la, cur, LA[0], LA[1], bw * 1.6);
-    mirror(lb, cur, LB[0], LB[1], bw * 1.6);
-    parts.splice(-2);
-    part(8, mx, y0, bw * 1.9, bw * 1.9, Math.PI / 4);
-    for (let j = 1; j < 5; j++) mirror(la, LA[j - 1], LA[j], LA[j + 1], bw * 2);
-    for (let j = 1; j < 3; j++) mirror(lb, LB[j - 1], LB[j], LB[j + 1], bw * 2);
-    la.push({
-      op: 'end',
-      x: LA[5][0],
-      y: LA[5][1],
-      n: [1, 0],
-      half: 80,
-      part: part(1, LA[5][0] - 4, LA[5][1], 6, bw * 2, 0),
-    });
-    const lbEnd = LB[3];
-    race = { la, t: 99, sA: 0, sB: 0 };
-    seq.push({ op: 'split', x: mx, y: y0, n: lb[0].n, half: 60, a: lb[0], b: la[0] }, ...lb.slice(1));
-    mirror(seq, LB[2], lbEnd, [lbEnd[0], lbEnd[1] + 100], bw * 2.2, { mark: 'B' });
-    cur = lbEnd;
-    const lab = (q2, p, dy) => {
-      const e = $(q2);
-      e.style.left = p[0] - r.x + 'px';
-      e.style.top = p[1] - r.y + dy + 'px';
-    };
-    lab('.la', LA[5], 26);
-    lab('.lb', [LB[3][0] - (small ? 44 : 58), LB[3][1]], small ? 4 : 6);
+    spread('six', 6, 0.9);
+    r = S.six;
     /* down the margin, then open up into a page of light */
     const o = rectOf($('#open')),
       cl = rectOf($('#close'));
-    if (small) down(gx, r.y + r.h + 14);
-    else down(gx, r.y + r.h - 6);
+    down(gx, r.y + r.h + 14);
     down(W / 2, o.y + 30);
     open1 = [W / 2, o.y + 74, o.y + o.h];
     close1 = [gx, cl.y, cl.y + cl.h - 60];
@@ -320,9 +236,7 @@
     end.sec = part(5, end.cx, end.y + F2 - end.f2 + 5, bw * 1.5, 6, Math.PI);
     seq.push({ op: 'scope', x: end.cx, y: end.y, n: [0, -1], half: 60 });
     /* the way light goes when nothing is out of line */
-    path = trace(2, { nominal: true }).pts;
-    sTot = path[path.length - 1][2];
-    handles();
+    path = trace(2).pts;
     size();
     dirty = true;
   }
@@ -334,9 +248,7 @@
     cnt = 0,
     dirty = true,
     light = { page: 1, end: 1 },
-    over = null,
-    tested = 0,
-    passing = true;
+    over = null;
   const seg = (ax, ay, bx, by, sa, sb, w, wd, k = 0) => {
     if (cnt >= NMAX) return;
     buf.set([ax, ay, bx, by, sa, sb, w, wd, k], cnt++ * F);
@@ -345,15 +257,9 @@
     const k = 2 * (d[0] * n[0] + d[1] * n[1]);
     return [d[0] - k * n[0], d[1] - k * n[1]];
   };
-  const spin = (v, a) => {
-    const c = Math.cos(a),
-      s = Math.sin(a);
-    return [v[0] * c - v[1] * s, v[0] * s + v[1] * c];
-  };
-  /* follow ray i. opt.over: {id, a} tries one angle; opt.nominal ignores tilts; opt.draw emits segments */
+  /* follow ray i; opt.draw emits the segments to draw */
   function trace(i, opt = {}) {
-    const T = (id) => (opt.nominal ? 0 : opt.over && opt.over.id === id ? opt.over.a : tilt[id] || 0),
-      pts = [],
+    const pts = [],
       res = { pts, page: 0, end: 0, stop: null };
     const sg = hero.segs[(i / (N / 6)) | 0],
       u = ((i % (N / 6)) + 0.5) / (N / 6),
@@ -386,13 +292,7 @@
     pts.push([p[0], p[1], 0]);
     put(hit);
     if (opt.draw) sg.part.lit += w / 14;
-    d = refl(
-      [0, 1],
-      spin(
-        norm(-x / (2 * hero.f), -1).map((v) => v),
-        T(sg.id),
-      ),
-    );
+    d = refl([0, 1], norm(-x / (2 * hero.f), -1));
     {
       // secondary: a small parabola sharing the focus
       const X = p[0] - hero.cx,
@@ -410,74 +310,35 @@
       if (opt.draw) hero.sec.lit += w / N;
     }
     lum = small ? 0.075 : 0.062;
-    let marked = 0;
     const run = (list) => {
       for (const e of list) {
-        const n = e.id ? spin(e.n, T(e.id)) : e.n,
+        const n = e.n,
           dn = d[0] * n[0] + d[1] * n[1],
           t = ((e.x - p[0]) * n[0] + (e.y - p[1]) * n[1]) / dn;
         const q = [p[0] + d[0] * t, p[1] + d[1] * t],
           off = (q[0] - e.x) * -n[1] + (q[1] - e.y) * n[0];
-        if (e.id && opt.over && e.id === opt.stopAt) {
-          res.stop = [p, d];
-        }
         if (!(t > 0) || Math.abs(off) > e.half) {
-          if (e.op === 'hole' && t > 0) {
-            put(q);
-            res.miss = e;
-            return false;
-          }
-          res.miss = e;
           away();
           return false;
         }
-        if (e.op === 'split') {
-          const s0 = s;
-          put(q);
-          race.s0 = s;
-          const keep = [p, d, s, w];
-          w *= 0.62;
-          k = 1;
-          d = refl(d, e.b.n);
-          if (opt.draw || opt.nominal) run(race.la.slice(1));
-          if (opt.nominal) race.sA = s;
-          [p, d, s] = keep;
-          k = 1;
-          d = refl(d, e.a.n);
-          continue;
-        }
         put(q);
-        if (opt.draw && e.op === 'hole') tested++;
         if (opt.draw && e.part) e.part.lit += w / N;
-        if (e.op === 'mirror') {
-          d = refl(d, n);
-          if (k && !e.mark && list === seq && marked) k = 0;
-          if (e.tool && opt.draw && can[e.tool] && i % 3 === 0) {
-            seg(p[0], p[1], e.tip[0], e.tip[1], s, s + 60, w * lum * 1.6, 1.5);
-            e.lamp.lit += (w * 3.6) / N;
+        if (e.op === 'mirror') d = refl(d, n);
+        else if (e.op === 'bar') {
+          if (opt.draw && i % 2 === 0) {
+            const y = e.y + p[0] - e.x,
+              x2 = e.x + Math.min(e.len, grow(e.k) * e.full);
+            if (x2 > p[0]) {
+              seg(p[0], y, x2, y, s, s, w * lum * 2.1, 1.5);
+              if (i % 6 === 0) seg(p[0], y, x2, y, s, s, w * lum, 9);
+            }
           }
-          if (e.mark) {
-            marked = 1;
-            w = Math.min(1, w / 0.62);
-            if (opt.nominal) race.sB = s;
-          }
-        } else if (e.op === 'bend') d = spin(d, e.a);
-        else if (e.op === 'gate') {
-          if (!can.pr && !opt.nominal) {
-            d = refl(d, [0, 1]);
-            d = norm(e.trap[0].x * 0 + (e.trap[1].x - e.x), e.trap[1].y - e.y);
-            w *= 0.27;
-            run(e.trap.slice(1));
-            return false;
-          }
-          d = spin(d, e.a);
         } else if (e.op === 'fan') {
           const o = p[0] - e.x;
-          fan.s = s;
-          fan.w = (fan.w || 0) + w / N;
+          e.f.s = s;
+          if (opt.draw) e.f.w += w / N;
           put([e.out[0] + o, e.out[1]], true);
           d = [0, 1];
-          if (!opt.nominal) w *= 0.25 + (0.75 * roll) / 98;
         } else if (e.op === 'page') {
           const o = (p[0] - e.x) / hero.beam;
           res.page = w;
@@ -513,12 +374,8 @@
   }
   function retrace() {
     cnt = 0;
-    tested = 0;
     parts.forEach((p) => (p.lit = 0));
-    for (const e of seq)
-      if (e.tool) e.part.type = can[e.tool] ? 1 : 0;
-      else if (e.op === 'gate') e.part.type = can.pr ? 1 : 0;
-    fan.w = 0;
+    for (const k in fans) fans[k].w = 0;
     let a = 0,
       b = 0;
     for (let i = 0; i < N; i++) {
@@ -531,132 +388,50 @@
     parts.forEach((p) => {
       if (p.end) p.lit = light.end;
     });
-    for (const c of fan.cells) {
-      const on = !c.dark && c.rank <= Math.round(roll);
-      c.part.lit = on ? fan.w * 1.4 : 0;
-      if (!on || fan.w < 0.01) continue;
-      const { g, out } = fan,
-        w = fan.w * (small ? 0.3 : 0.42),
-        l = Math.hypot(c.x - g[0], c.y - g[1]);
-      for (const [wd, m] of [
-        [1.3, 1],
-        [6, 0.12],
-      ]) {
-        seg(g[0], g[1], c.x, c.y, fan.s, fan.s + l, w * m, wd);
-        seg(c.x, c.y, out[0], out[1], fan.s + l, fan.s + l * 2, w * m, wd);
+    for (const b of bars) b.part.lit = grow(b.k) * b.full >= b.len ? 0.9 : 0;
+    for (const k in fans) {
+      const f = fans[k],
+        { g, out } = f,
+        m0 = f.n > 20 ? (small ? 0.3 : 0.42) : 1.3;
+      for (const c of f.cells) {
+        if (c.dark || c.rank > grow(k) || f.w < 0.01) continue;
+        const w = f.w * m0,
+          l = Math.hypot(c.x - g[0], c.y - g[1]);
+        c.part.lit = f.w * 1.4;
+        for (const [wd, m] of [
+          [f.n > 20 ? 1.3 : 2.4, 1],
+          [f.n > 20 ? 6 : 10, 0.12],
+        ]) {
+          seg(g[0], g[1], c.x, c.y, f.s, f.s + l, w * m, wd);
+          seg(c.x, c.y, out[0], out[1], f.s + l, f.s + l * 2, w * m, wd);
+        }
       }
-    }
-    for (const g of ghosts)
-      for (let k = 1; k < g.p.length; k++)
-        seg(g.p[k - 1][0], g.p[k - 1][1], g.p[k][0], g.p[k][1], 0, 0, g.life * 0.8, 1.6, 2);
-    const ok = tested > N * 0.9;
-    if (ok !== passing) {
-      passing = ok;
-      const t = $('.lt');
-      t.textContent = ok ? 'Test passing' : 'Test failing';
-      t.classList.toggle('bad', !ok);
     }
     dirty = false;
   }
 
-  /* ---------- the small agent: find the mirror that moved, then try angles until light gets through ---------- */
-  const ghosts = [];
-  let job = 0;
-  const wait = (ms) => new Promise((r) => setTimeout(r, calm ? 0 : ms)),
-    step = (k) => $$('#steps li').forEach((e, i) => e.classList.toggle('on', i === k)),
-    log = (t) => ($('#log').textContent = t);
-  const mirrorsById = (id) => hero.segs.find((e) => e.id === id) || seq.find((e) => e.id === id);
-  function measure(e, a) {
-    // how far from its target the light lands with this mirror at angle a
-    let ray, from;
-    if (e.op) {
-      const n = spin(e.n, a),
-        inD = refl(norm(e.to[0] - e.x, e.to[1] - e.y), e.n);
-      ray = refl(inD, n);
-      from = [e.x, e.y];
-    } else {
-      const x = e.x - hero.cx;
-      ray = refl([0, 1], spin(norm(-x / (2 * hero.f), -1), a));
-      from = [e.x, e.y];
-      e.to = [hero.cx, hero.yp - hero.f];
-    }
-    const v = [e.to[0] - from[0], e.to[1] - from[1]],
-      miss = v[0] * ray[1] - v[1] * ray[0],
-      L = Math.hypot(...v) * 1.15;
-    return { miss: Math.abs(miss), pts: [from, [from[0] + ray[0] * L, from[1] + ray[1] * L]] };
-  }
-  const ease = (id, to, ms) =>
-    new Promise((res) => {
-      const a = tilt[id] || 0,
-        t0 = performance.now(),
-        me = job;
-      (function f() {
-        if (me !== job) return res();
-        const t = calm ? 1 : clamp((performance.now() - t0) / ms, 0, 1),
-          k = 1 - (1 - t) ** 3;
-        tilt[id] = mix(a, to, k);
-        dirty = true;
-        sync(id);
-        t < 1 ? requestAnimationFrame(f) : res();
-      })();
-    });
-  async function repair() {
-    const me = ++job;
-    step(0);
-    await wait(550);
-    if (me !== job) return;
-    const bad = Object.keys(tilt).filter((id) => Math.abs(tilt[id]) > 0.002);
-    if (!bad.length) return;
-    $('#knock').disabled = true;
-    let tries = 0;
-    for (const id of bad) {
-      const e = mirrorsById(id);
-      step(1);
-      log('The test fails. Checking each step for the cause.');
-      await wait(650);
-      if (me !== job) return;
-      step(2);
-      let best = tilt[id],
-        bm = measure(e, best).miss,
-        turn = 0.16;
-      while (bm > 0.6 && tries < 60) {
-        let moved = false;
-        for (const s of [turn, -turn]) {
-          const m = measure(e, best + s);
-          tries++;
-          ghosts.push({ p: m.pts, life: 1 });
-          dirty = true;
-          log(`Fix ${tries}: still failing, off by ${m.miss < 10 ? m.miss.toFixed(1) : Math.round(m.miss)} pixels.`);
-          await wait(105);
-          if (me !== job) return;
-          if (m.miss < bm) {
-            bm = m.miss;
-            best += s;
-            moved = true;
-            ease(id, best, 110);
-            break;
+  /* ---------- each stop plays when it comes into view ---------- */
+  const RUN = 2.4,
+    grow = (k) => (calm ? 1 : Math.min(1, (t0[k] ?? 0) / RUN)),
+    playing = new Set();
+  if (!calm) {
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          const k = e.target.dataset.s;
+          if (e.isIntersecting && e.intersectionRatio > 0.35 && !t0[k]) {
+            t0[k] = 0.001;
+            playing.add(k);
+          } else if (!e.isIntersecting && t0[k]) {
+            t0[k] = 0;
+            playing.delete(k);
+            dirty = true;
           }
-        }
-        if (!moved) turn /= 2.6;
-      }
-      step(3);
-      await ease(id, 0, 320);
-      if (me !== job) return;
-      tilt[id] = 0;
-    }
-    dirty = true;
-    $('#knock').disabled = false;
-    log(`Fixed. The test passes after ${tries} tries.`);
-    setTimeout(() => me === job && step(-1), 1800);
-    pulse();
+        }),
+      { threshold: [0, 0.4] },
+    );
+    $$('.stop .stage').forEach((e) => io.observe(e));
   }
-  let knockN = 0;
-  $('#knock').onclick = () => {
-    const id = 'a' + [2, 1, 3][knockN++ % 3];
-    job++;
-    log('Something moved, and the test broke.');
-    ease(id, (knockN % 2 ? 1 : -1) * (0.2 + Math.random() * 0.16), 420).then(repair);
-  };
   $$('.p').forEach((el) => {
     const on = (v) => () => {
       over = v ? el : null;
@@ -667,138 +442,20 @@
     el.addEventListener('focusin', on(1));
     el.addEventListener('focusout', on(0));
   });
-  let hs = {};
-  const sync = (id) => {
-    const h = hs[id];
-    if (h) h.setAttribute('aria-valuenow', Math.round((tilt[id] || 0) * 57.3));
-  };
-  function handles() {
-    const box = $('#handles');
-    [...hero.segs, ...seq.filter((e) => e.id)].forEach((e, i) => {
-      let h = hs[e.id];
-      if (!h) {
-        h = hs[e.id] = D.createElement('div');
-        h.className = 'h';
-        h.tabIndex = 0;
-        h.setAttribute('role', 'slider');
-        h.setAttribute('aria-label', i < 6 ? `Telescope mirror ${i + 1}, angle` : `Mirror ${i - 5}, angle`);
-        h.setAttribute('aria-valuemin', -30);
-        h.setAttribute('aria-valuemax', 30);
-        h.setAttribute('aria-valuenow', 0);
-        box.append(h);
-        let g = null;
-        const id = e.id,
-          set = (a) => {
-            tilt[id] = clamp(a, -0.52, 0.52);
-            dirty = true;
-            sync(id);
-          };
-        h.onpointerdown = (ev) => {
-          job++;
-          $('#knock').disabled = false;
-          g = { x: ev.clientX, y: ev.clientY, a: tilt[id] || 0 };
-          h.setPointerCapture(ev.pointerId);
-        };
-        h.onpointermove = (ev) => {
-          if (g) set(g.a + (ev.clientX - g.x - (ev.clientY - g.y) * 0.5) / 150);
-        };
-        h.onpointerup = h.onpointercancel = (ev) => {
-          if (!g) return;
-          const still = Math.hypot(ev.clientX - g.x, ev.clientY - g.y) < 4;
-          g = null;
-          if (still && ev.type === 'pointerup') ease(id, 0.2, 260).then(repair);
-          else repair();
-        };
-        h.onkeydown = (ev) => {
-          const d = { ArrowLeft: -0.05, ArrowRight: 0.05, ArrowUp: 0.05, ArrowDown: -0.05 }[ev.key];
-          if (d) {
-            ev.preventDefault();
-            job++;
-            set((tilt[id] || 0) + d);
-            clearTimeout(h.t);
-            h.t = setTimeout(repair, 700);
-          }
-        };
-      }
-      h.style.left = e.x + 'px';
-      h.style.top = e.y + 'px';
-      if (i < 6) {
-        h.style.width = (hero.A - hero.h) / 3 - 2 + 'px';
-        h.style.marginLeft = -(hero.A - hero.h) / 6 + 1 + 'px';
-        h.style.borderRadius = '14px';
-      }
-    });
-  }
-  const TOOLS = { read: 'read files', test: 'run tests', pr: 'open a pull request', del: 'delete files' };
-  const allow = (k, v, quiet) => {
-    can[k] = v;
-    dirty = true;
-    const box = $(`[data-tool=${k}]`);
-    box.checked = v;
-    $('.port-' + k).classList.toggle('shut', !v);
-    if (!quiet)
-      $('#allowed').textContent =
-        k === 'pr' && !v
-          ? 'The agent can keep working, but its work stays in the sandbox.'
-          : `The agent ${v ? 'can now' : 'can no longer'} ${TOOLS[k]}.`;
-  };
-  $$('[data-tool]').forEach((b) => {
-    b.onchange = () => allow(b.dataset.tool, b.checked);
-    allow(b.dataset.tool, can[b.dataset.tool], true);
-  });
-  /* scrolling away restores the beam, so the rest of the page is never left dark */
-  new IntersectionObserver((es) =>
-    es.forEach((e) => {
-      if (!e.isIntersecting && !can.pr) allow('pr', true);
-    }),
-  ).observe($('.runtime'));
-  const also = $('.also');
+  const holo = $('.surgery');
   if (!calm) {
-    also.classList.add('wait');
+    holo.classList.add('wait');
     new IntersectionObserver(
       (es, o) =>
         es.forEach((e) => {
           if (e.isIntersecting) {
-            also.classList.remove('wait');
+            holo.classList.remove('wait');
             o.disconnect();
           }
         }),
       { threshold: 0.35 },
-    ).observe(also);
+    ).observe(holo);
   }
-  let rollT = 0;
-  const setRoll = (v) => {
-    roll = v;
-    $('#roll').value = Math.round(v);
-    $('#pct').textContent = Math.round(v);
-    dirty = true;
-  };
-  $('#roll').oninput = (e) => {
-    rollT = 0;
-    setRoll(+e.target.value);
-  };
-  const startRoll = () => {
-    if (calm) return setRoll(98);
-    rollT = performance.now();
-  };
-  $('#rollgo').onclick = startRoll;
-  const startRace = () => {
-    race.t = calm ? 99 : 0;
-  };
-  $('#race').onclick = startRace;
-  let once = {};
-  const io = new IntersectionObserver(
-    (es) =>
-      es.forEach((e) => {
-        if (e.isIntersecting && !once[e.target.dataset.s]) {
-          once[e.target.dataset.s] = 1;
-          e.target.dataset.s === 'fan' ? startRoll() : startRace();
-        }
-      }),
-    { threshold: 0.45 },
-  );
-  if (!calm) $$('[data-s=fan],[data-s=race]').forEach((e) => io.observe(e));
-
   /* ---------- drawing ---------- */
   const V2 = '#version 300 es\nprecision highp float;',
     FS = V2 + 'layout(location=0) in vec2 q;out vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0,1);}';
@@ -830,10 +487,8 @@
 void main(){vec2 a=ab.xy,b=ab.zw,d=b-a;float l=max(length(d),.001);d/=l;vec2 n=vec2(-d.y,d.x);float e=sw.w*2.2+1.;float t=q.x*.5+.5;vec2 p=a+d*(l*t)+n*q.y*e;pg=p;v=vec4(q.y*e,mix(sw.x,sw.y,t),sw.z,sw.w);kk=k;p.y-=sy;gl_Position=vec4(p/vp*2.-1.,0,1);gl_Position.y*=-1.;}`,
     V2 +
       NOI +
-      `in vec4 v;in vec2 pg;flat in float kk;uniform float front,t,rs,rf;uniform vec4 pul;uniform float ht;out vec4 o;
-void main(){float g=exp(-v.x*v.x/(v.w*v.w)*1.4);float a=v.z*g;if(kk>1.5){o=vec4(vec3(1.,.42,.16)*a,1);return;}
-a*=smoothstep(front,front-90.,v.y);float d=v.y-pul.x;a*=1.+pul.y*exp(-d*d/26000.);
-if(kk>.5){float x=v.y-rs;a*=smoothstep(rf,rf-26.,x)*(.5+2.8*exp(-(rf-x)*(rf-x)/9000.))+.05;}
+      `in vec4 v;in vec2 pg;flat in float kk;uniform float front,t;uniform vec4 pul;uniform float ht;out vec4 o;
+void main(){float g=exp(-v.x*v.x/(v.w*v.w)*1.4);float a=v.z*g;a*=smoothstep(front,front-90.,v.y);float d=v.y-pul.x;a*=1.+pul.y*exp(-d*d/26000.);
 a*=smoothstep(ht,ht+150.,pg.y);float h=haze(pg,t);a*=.28+1.5*h*h*1.9;o=vec4(vec3(1.,.9,.72)*a,1);}`,
   );
   const pBlur = prog(
@@ -989,9 +644,6 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     partData,
     ls = -1,
     time = 40;
-  function pulse() {
-    pul = [sAt(scrollY), 1.6];
-  }
   function sAt(y) {
     let b = 0;
     for (const p of path) {
@@ -1008,21 +660,10 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     if (calm && !dirty && sy === ls) return;
     ls = sy;
     if (!calm) time += dt;
-    if (rollT) {
-      const t = (now - rollT) / 1000,
-        v = t < 0.9 ? 1 : t < 1.7 ? 10 : t < 2.6 ? 50 : 98;
-      roll = Math.abs(v - roll) < 0.5 ? v : roll + (v - roll) * Math.min(1, dt * 9);
-      setRoll(roll);
-      if (t > 3.6) {
-        rollT = 0;
-        setRoll(98);
-      }
-    }
-    if (race.t < 99) race.t += dt;
-    if (ghosts.length) {
-      ghosts.forEach((g) => (g.life -= dt * 1.5));
-      for (let i = ghosts.length; i--;) if (ghosts[i].life <= 0) ghosts.splice(i, 1);
+    for (const k of playing) {
+      t0[k] += dt;
       dirty = true;
+      if (t0[k] > RUN) playing.delete(k);
     }
     if (dirty) retrace();
     if (!calm) {
@@ -1052,9 +693,6 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     gl.uniform1f(u.ht, small ? hero.top : -200);
     gl.uniform1f(u.t, time);
     gl.uniform4f(u.pul, pul[0], pul[1], 0, 0);
-    gl.uniform1f(u.rs, race.s0 || 0);
-    const len = race.sA - race.s0;
-    gl.uniform1f(u.rf, race.t >= 99 ? 1e6 : race.t < 0.5 ? -1e3 : ((race.t - 0.5) / 3.4) * len);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, cnt);
     gl.disable(gl.BLEND);
     gl.bindVertexArray(vQ);
@@ -1084,9 +722,7 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     const vis = parts.filter((p) => p.y > sy - 420 && p.y < sy + ch + 420),
       arr = new Float32Array(vis.length * 8);
     vis.forEach((p, i) => {
-      const e = p.e,
-        tl = e && e.id ? tilt[e.id] || 0 : 0;
-      arr.set([p.x, p.y, p.hx, p.hy, p.rot + tl, p.type, p.lit, 0], i * 8);
+      arr.set([p.x, p.y, p.hx, p.hy, p.rot, p.type, p.lit, 0], i * 8);
     });
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
