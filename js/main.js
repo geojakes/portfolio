@@ -695,8 +695,8 @@
   const setGate = (v) => {
     gate = v;
     const g = $('#gate');
-    g.setAttribute('aria-pressed', gate);
-    g.textContent = gate ? 'Give permission back' : 'Take away permission to leave';
+
+    g.textContent = gate ? 'Unlock the sandbox' : 'Lock the sandbox';
     dirty = true;
   };
   $('#gate').onclick = () => setGate(!gate);
