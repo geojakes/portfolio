@@ -29,7 +29,7 @@
     TAU = Math.PI * 2,
     clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
     mix = (a, b, t) => a + (b - a) * t;
-  let W, H, dpr, seq, hero, bars, fans, end, path, open1, close1, small;
+  let W, H, dpr, seq, hero, pics, fans, end, path, open1, close1, small;
   const t0 = {}; // stage name -> seconds since it came into view
   const parts = []; // things to draw as metal or glass
   const norm = (x, y) => {
@@ -74,7 +74,7 @@
       const a = e.closest('.stop');
       S[e.dataset.s].top = a ? rectOf(a).y : 0;
     });
-    bars = [];
+    pics = [];
     fans = {};
     const gx = W - (small ? 15 : Math.max(38, W * 0.035)),
       bw = small ? 7 : 12,
@@ -123,19 +123,21 @@
         down(x, st.y - 10);
       } else down(x, st.top + 6);
     };
-    /* before and after, as two lengths of light drawn to scale */
+    /* before and after: the beam feeds two pictures, side by side */
     const pair = (k) => {
       const r = S[k],
         x = r.x + (small ? 28 : r.w * 0.06),
-        full = r.x + r.w - (small ? 26 : 10) - x;
+        kind = $(`[data-s=${k}]`).dataset.pic;
       enter(r, x);
-      $$(`[data-s=${k}] .row`).forEach((el, i) => {
+      const f = $$(`[data-s=${k}] .row`).map((el) => {
         const q = rectOf(el),
-          y = q.y + q.h - 16,
-          len = (full * el.dataset.len) / 100;
-        seq.push({ op: 'bar', x, y, n: [0, -1], half: 60, len, full, k, part: part(8, x, y, bw, bw, 0) });
-        bars.push({ k, len, full, part: part(i ? 0 : 1, x + len + 5, y, 4, 13, 0) });
+          h = q.h - (small ? 40 : 52);
+        return { x: q.x + q.w / 2, y: q.y + h / 2, r: Math.min(q.w, h) / 2 - 8, f: +el.dataset.f };
       });
+      const y = kind === 'stack' ? f[0].y + f[0].r + 6 : f[0].y,
+        pic = { k, kind, f, s: 0, w: 0 };
+      pics.push(pic);
+      seq.push({ op: 'feed', x, y, n: [0, -1], half: 60, pic, part: part(8, x, y, bw, bw, 0) });
       cur = [x, r.y + r.h];
     };
     /* lines that spread from one point and meet again */
@@ -324,14 +326,22 @@
         put(q);
         if (opt.draw && e.part) e.part.lit += w / N;
         if (e.op === 'mirror') d = refl(d, n);
-        else if (e.op === 'bar') {
-          if (opt.draw && i % 2 === 0) {
-            const y = e.y + p[0] - e.x,
-              x2 = e.x + Math.min(e.len, grow(e.k) * e.full);
-            if (x2 > p[0]) {
-              seg(p[0], y, x2, y, s, s, w * lum * 2.1, 1.5);
-              if (i % 6 === 0) seg(p[0], y, x2, y, s, s, w * lum, 9);
-            }
+        else if (e.op === 'feed') {
+          if (opt.draw) {
+            const g = e.pic,
+              y = e.y + p[0] - e.x,
+              a = g.f[0],
+              b = g.f[1];
+            g.s = s;
+            g.w += w / N;
+            const runs =
+              g.kind === 'stack'
+                ? [[p[0], b.x + b.r * 0.62]]
+                : [
+                    [p[0], a.x - a.r],
+                    [a.x + a.r, b.x - b.r],
+                  ];
+            if (i % 4 === 0) for (const [x1, x2] of runs) seg(x1, y, x2, y, s, s + x2 - p[0], w * lum * 1.1, 1.3);
           }
         } else if (e.op === 'fan') {
           const o = p[0] - e.x;
@@ -372,10 +382,77 @@
     run(seq);
     return res;
   }
+  /* the before-and-after pictures; g runs from 0 to 1 as the stop plays */
+  function draw(p, g) {
+    const L = (ax, ay, bx, by, w, wd = small ? 2.2 : 3, glow = true) => {
+      seg(ax, ay, bx, by, p.s, p.s, w, wd);
+      if (glow && w > 0.4) seg(ax, ay, bx, by, p.s, p.s, w * 0.13, wd * 4);
+    };
+    const at = (c, t, r) => [c.x + Math.sin(t) * r, c.y - Math.cos(t) * r];
+    const arc = (c, r, a, b, w, wd) => {
+      const n = Math.max(1, Math.ceil(Math.abs(b - a) / 0.09));
+      for (let i = 0; i < n; i++) L(...at(c, mix(a, b, i / n), r), ...at(c, mix(a, b, (i + 1) / n), r), w, wd);
+    };
+    const ticks = (c, r1, r2, w) => {
+      for (let i = 0; i < 12; i++) L(...at(c, (i * TAU) / 12, r1), ...at(c, (i * TAU) / 12, r2), w, 1.5);
+    };
+    const hand = (c, t, l, w, wd) => L(c.x, c.y, ...at(c, t, l), w, wd);
+    if (p.kind === 'dial')
+      for (const c of p.f) {
+        // a stopwatch: one full turn is the old build time
+        const t = Math.min(c.f, g) * TAU,
+          k = c.r * 0.1,
+          top = c.y - c.r * 1.1;
+        ticks(c, c.r * 0.74, c.r * 0.82, 0.3);
+        arc(c, c.r, 0, TAU, 0.13, 1.5);
+        if (t > 0) arc(c, c.r, 0, t, 1.25);
+        hand(c, t, c.r * 0.62, 0.8, 2);
+        L(c.x - k, top, c.x + k, top, 0.7, 2);
+      }
+    else if (p.kind === 'setup') {
+      // a calendar, then a clock
+      const [a, b] = p.f,
+        w = a.r * 0.92,
+        x0 = a.x - w,
+        x1 = a.x + w,
+        y0 = a.y - w * 0.88,
+        y1 = a.y + w * 0.95,
+        yh = y0 + w * 0.42;
+      for (const q of [
+        [x0, y0, x1, y0],
+        [x1, y0, x1, y1],
+        [x1, y1, x0, y1],
+        [x0, y1, x0, y0],
+        [x0, yh, x1, yh],
+      ])
+        L(...q, 0.85);
+      for (const u of [-0.5, 0.5]) L(a.x + w * u, y0 - w * 0.13, a.x + w * u, y0 + w * 0.13, 0.85);
+      for (let i = 0; i < 20; i++) {
+        const cx = x0 + (w * 2 * ((i % 5) + 0.8)) / 5.6,
+          cy = yh + ((y1 - yh) * (Math.floor(i / 5) + 0.75)) / 4.5;
+        L(cx - w * 0.08, cy, cx + w * 0.08, cy, i / 20 < g ? 0.9 : 0.13, small ? 1.8 : 3, false);
+      }
+      const m = (g * TAU) / 6;
+      arc(b, b.r, 0, TAU, 0.85);
+      ticks(b, b.r * 0.8, b.r * 0.9, 0.5);
+      hand(b, m, b.r * 0.7, 1.1);
+      hand(b, -TAU / 6, b.r * 0.42, 0.8);
+    } else
+      for (const c of p.f)
+        for (let i = 0; i < 10; i++) {
+          // ten blocks are the old build time
+          const h = c.r / 5,
+            y = c.y + c.r - h * (i + 0.5),
+            w = c.r * 0.62,
+            on = i < c.f * 10 && i < g * 10;
+          L(c.x - w, y, c.x + w, y, on ? 1.15 : 0.1, on ? h * 0.2 : 1.5, false);
+        }
+  }
   function retrace() {
     cnt = 0;
     parts.forEach((p) => (p.lit = 0));
     for (const k in fans) fans[k].w = 0;
+    for (const p of pics) p.w = 0;
     let a = 0,
       b = 0;
     for (let i = 0; i < N; i++) {
@@ -388,7 +465,7 @@
     parts.forEach((p) => {
       if (p.end) p.lit = light.end;
     });
-    for (const b of bars) b.part.lit = grow(b.k) * b.full >= b.len ? 0.9 : 0;
+    for (const p of pics) if (p.w > 0.01) draw(p, grow(p.k));
     for (const k in fans) {
       const f = fans[k],
         { g, out } = f,

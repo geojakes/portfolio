@@ -749,17 +749,22 @@ footer .at {
   padding-top: calc(var(--gap) * 0.62);
   padding-bottom: calc(var(--gap) * 0.42);
 }
-.ch .stage.bars {
-  height: auto;
+.ch .stage.pics {
+  height: min(46vh, 380px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3vw, 48px);
+  padding-left: calc(6% + 44px);
 }
 .row {
-  height: 132px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
   font-weight: 600;
   font-size: 19px;
-  padding-left: calc(6% + 26px);
-  padding-top: 52px;
+  line-height: 1.2;
   color: var(--m);
-  margin-bottom: 26px;
 }
 .row.after {
   color: var(--t);
@@ -803,11 +808,14 @@ footer .at {
 .ch.team .stage {
   height: min(62vh, 520px);
 }
-.no-gl .stage:is(.bars, .steps) {
+.no-gl .stage:is(.pics, .steps) {
   display: block;
+  height: auto !important;
+  padding-left: 0;
 }
 .no-gl .row {
-  height: auto;
+  display: block;
+  text-align: left;
   padding: 0 0 26px;
 }
 .no-gl .row::after {
@@ -838,14 +846,17 @@ footer .at {
   .ch.surgery {
     padding-top: 90px;
   }
-  .ch.stop .stage:is(.bars, .steps) {
+  .ch.stop .stage.steps {
     height: auto;
   }
+  .ch.stop .stage.pics {
+    height: 236px;
+    padding: 24px 22px 0 60px;
+    gap: 20px;
+  }
   .row {
-    height: 104px;
-    padding: 36px 20px 0 58px;
-    font-size: 18px;
-    margin-bottom: 14px;
+    font-size: 16px;
+    white-space: nowrap;
   }
   .figure {
     order: 2;
@@ -894,6 +905,15 @@ footer .at {
 @media (max-width: 820px) {
   .figure .note {
     padding-right: 46px;
+  }
+}
+@media (max-width: 380px) {
+  .row {
+    white-space: normal;
+    font-size: 15px;
+  }
+  .ch.stop .stage.pics {
+    height: 250px;
   }
 }
 
