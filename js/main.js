@@ -29,7 +29,20 @@
     TAU = Math.PI * 2,
     clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
     mix = (a, b, t) => a + (b - a) * t;
-  let W, H, dpr, seq, hero, pics, fans, end, path, open1, close1, small;
+  let W,
+    H,
+    dpr,
+    seq,
+    hero,
+    pics,
+    fans,
+    end,
+    path,
+    open1,
+    close1,
+    small,
+    loop = null,
+    gate = null;
   const t0 = {}; // stage name -> seconds since it came into view
   const parts = []; // things to draw as metal or glass
   const norm = (x, y) => {
@@ -81,7 +94,7 @@
       beam = small ? 4.5 : 7;
     /* telescope */
     let r = S.hero;
-    const A = Math.min(r.w * (small ? 0.43 : 0.4), 300),
+    const A = Math.min(r.w * (small ? 0.43 : 0.4), 300, (small ? r.h - 50 : r.h * 0.7) / 1.28),
       f = A * 1.28;
     hero = {
       cx: r.x + r.w * (small ? 0.5 : 0.52),
@@ -172,24 +185,44 @@
       seq.push({ op: 'fan', x: g[0], y: g[1], n: [0, -1], half: 60, out, f });
       cur = out;
     };
-    if (!small) down(gx, rectOf($('.surgery')).y + 6);
-    pair('m1');
-    pair('m2');
-    pair('m3');
-    spread('fan', 100, 0.94, [23, 88]);
-    /* the agent's steps, one below the other on the beam */
-    r = S.agent;
-    {
-      const x = r.x + (small ? 28 : r.w * 0.06);
+    /* an agent's tools: lines that meet three layers of permissions, and some are blocked */
+    const gates = (k) => {
+      const r = S[k],
+        x = small ? W / 2 : r.x + r.w / 2;
       enter(r, x);
-      $$('.steps li').forEach((el) => {
-        const q = rectOf(el);
-        seq.push({ op: 'pass', x, y: q.y + 14, n: [0, -1], half: 60, part: part(1, x, q.y + 14, bw * 1.8, 8, 0) });
-      });
-      cur = [x, r.y + r.h];
-    }
+      const g = [x, r.y + (small ? 24 : 10)],
+        out = [x, r.y + r.h - 22],
+        w = small ? r.w - 84 : r.w * 0.72,
+        n = 14,
+        stops = { 2: 0, 9: 0, 5: 1, 12: 1, 7: 2 },
+        at = (q) => r.y + r.h * q,
+        ys = [0.4, 0.52, 0.64].map(at);
+      part(3, g[0], g[1], bw * 3, 6, 0);
+      part(2, out[0], out[1], bw * 3, 11, 0);
+      ys.forEach((y) => part(1, x, y, w / 2 + 14, small ? 5 : 7, 0));
+      gate = {
+        k,
+        g,
+        out,
+        y1: at(0.32),
+        y2: at(0.72),
+        w: 0,
+        s: 0,
+        lines: Array.from({ length: n }, (_, i) => {
+          const cx = x - w / 2 + (w * (i + 0.5)) / n,
+            y = i in stops ? ys[stops[i]] - (small ? 9 : 13) : 0;
+          return { x: cx, y, part: y ? part(0, cx, y, small ? 8 : 13, 4, Math.PI) : null };
+        }),
+      };
+      seq.push({ op: 'fan', x: g[0], y: g[1], n: [0, -1], half: 60, out, f: gate });
+      cur = out;
+    };
     spread('six', 6, 0.9);
-    r = S.six;
+    gates('agent');
+    spread('fan', 100, 0.94, [23, 88]);
+    pair('m3');
+    pair('m2');
+    r = S.m2;
     /* down the margin, then open up into a page of light */
     const o = rectOf($('#open')),
       cl = rectOf($('#close'));
@@ -201,17 +234,37 @@
     part(2, close1[0], close1[2], bw * 2.2, 10, 0);
     seq.push({ op: 'page', x: open1[0], y: open1[1], n: [0, -1], half: 60, out: [close1[0], close1[2]] });
     cur = [close1[0], close1[2]];
-    /* a line of light for each free-time project, tapped off the main beam */
+    /* a line of light for each group of projects, tapped off the main beam */
     $$('.p').forEach((el) => {
       const q = rectOf(el),
         e = { op: 'tap', x: gx, y: q.y, n: [0, -1], half: 60, el, left: q.x };
       e.part = part(8, gx, q.y, bw, bw, 0);
       part(1, q.x - 3, q.y, 3, 8, 0);
       seq.push(e);
+      if (el.querySelector('.loop')) {
+        // the OrcaFit pipeline: light enters at the bottom right and goes round clockwise
+        const b = S.loop,
+          x0 = b.x + 12,
+          x1 = b.x + b.w - 12,
+          y0 = b.y + 12,
+          y1 = b.y + b.h - 12,
+          c = [
+            [x1, y1],
+            [x0, y1],
+            [x0, y0],
+            [x1, y0],
+            [x1, y1],
+          ];
+        chain([], c, bw * 1.7);
+        part(8, x1, y1, bw, bw, 0);
+        part(8, gx, y1, bw, bw, 0);
+        loop = { c, x1, y1, w: 0, s: 0, len: 2 * (x1 - x0 + y1 - y0), a: x1 - x0, b: y1 - y0 };
+        seq.push({ op: 'loop', x: gx, y: y1, n: [0, -1], half: 60 });
+      }
     });
     /* the first telescope upside down: the beam goes in small and comes out wide */
     r = S.end;
-    const A2 = Math.min(r.w * (small ? 0.43 : 0.4), 300),
+    const A2 = Math.min(r.w * (small ? 0.43 : 0.4), 300, (small ? r.h - 90 : r.h * 0.7) / 1.28),
       F2 = A2 * 1.28;
     end = {
       cx: r.x + r.w * (small ? 0.5 : 0.52),
@@ -362,6 +415,15 @@
             seg(p[0], y, e.left, y, s, s + p[0] - e.left, w * k2, 1.2);
             if (i % 24 === 0) seg(p[0], y, e.left, y, s, s + p[0] - e.left, w * k2 * 0.5, 8);
           }
+        } else if (e.op === 'loop') {
+          loop.s = s;
+          if (opt.draw) {
+            loop.w += w / N;
+            if (i % 4 === 0) {
+              const y = e.y + (p[0] - e.x) * 0.3;
+              seg(p[0], y, loop.x1, y, s, s, w * 0.17, 1.2);
+            }
+          }
         } else if (e.op === 'scope') {
           const o = p[0] - e.x,
             X = (o * end.f) / end.f2;
@@ -389,27 +451,15 @@
       if (glow && w > 0.4) seg(ax, ay, bx, by, p.s, p.s, w * 0.13, wd * 4);
     };
     const at = (c, t, r) => [c.x + Math.sin(t) * r, c.y - Math.cos(t) * r];
-    const arc = (c, r, a, b, w, wd) => {
-      const n = Math.max(1, Math.ceil(Math.abs(b - a) / 0.09));
-      for (let i = 0; i < n; i++) L(...at(c, mix(a, b, i / n), r), ...at(c, mix(a, b, (i + 1) / n), r), w, wd);
-    };
+    const ring = (c, r, w, wd = small ? 2.2 : 3) => {
+      seg(c.x - r, c.y, c.x + r, c.y, p.s, p.s, w, wd, r);
+      seg(c.x - r, c.y, c.x + r, c.y, p.s, p.s, w * 0.13, wd * 4, r);
+    }; // one piece, so there are no joins
     const ticks = (c, r1, r2, w) => {
       for (let i = 0; i < 12; i++) L(...at(c, (i * TAU) / 12, r1), ...at(c, (i * TAU) / 12, r2), w, 1.5);
     };
     const hand = (c, t, l, w, wd) => L(c.x, c.y, ...at(c, t, l), w, wd);
-    if (p.kind === 'dial')
-      for (const c of p.f) {
-        // a stopwatch: one full turn is the old build time
-        const t = Math.min(c.f, g) * TAU,
-          k = c.r * 0.1,
-          top = c.y - c.r * 1.1;
-        ticks(c, c.r * 0.74, c.r * 0.82, 0.3);
-        arc(c, c.r, 0, TAU, 0.13, 1.5);
-        if (t > 0) arc(c, c.r, 0, t, 1.25);
-        hand(c, t, c.r * 0.62, 0.8, 2);
-        L(c.x - k, top, c.x + k, top, 0.7, 2);
-      }
-    else if (p.kind === 'setup') {
+    if (p.kind === 'setup') {
       // a calendar, then a clock
       const [a, b] = p.f,
         w = a.r * 0.92,
@@ -433,7 +483,7 @@
         L(cx - w * 0.08, cy, cx + w * 0.08, cy, i / 20 < g ? 0.9 : 0.13, small ? 1.8 : 3, false);
       }
       const m = (g * TAU) / 6;
-      arc(b, b.r, 0, TAU, 0.85);
+      ring(b, b.r, 0.85);
       ticks(b, b.r * 0.8, b.r * 0.9, 0.5);
       hand(b, m, b.r * 0.7, 1.1);
       hand(b, -TAU / 6, b.r * 0.42, 0.8);
@@ -448,8 +498,95 @@
           L(c.x - w, y, c.x + w, y, on ? 1.15 : 0.1, on ? h * 0.2 : 1.5, false);
         }
   }
+  /* a point on the loop, l pixels after the bottom right corner */
+  function onLoop(l) {
+    const { c, len } = loop;
+    l = ((l % len) + len) % len;
+    for (let i = 0; i < 4; i++) {
+      const d = Math.abs(c[i + 1][0] - c[i][0]) + Math.abs(c[i + 1][1] - c[i][1]);
+      if (l <= d) return [mix(c[i][0], c[i + 1][0], l / d), mix(c[i][1], c[i + 1][1], l / d)];
+      l -= d;
+    }
+    return c[4];
+  }
+  const LAP = 9,
+    stepEls = $$('.loop li');
+  let base = 0,
+    step = -2;
+  function drawLoop() {
+    cnt = base;
+    if (!loop || loop.w < 0.01) return;
+    const { c, len, a, b, s, w } = loop,
+      g = grow('loop'),
+      wd = small ? 2 : 3;
+    let left = len * g;
+    for (let i = 0; i < 4 && left > 0; i++) {
+      const d = i % 2 ? b : a,
+        k = Math.min(1, left / d),
+        x = mix(c[i][0], c[i + 1][0], k),
+        y = mix(c[i][1], c[i + 1][1], k);
+      seg(...c[i], x, y, s, s, w * 0.5, wd);
+      seg(...c[i], x, y, s, s, w * 0.07, wd * 4);
+      left -= d;
+    }
+    if (g === 1)
+      for (let i = 0; i < 4; i++) {
+        // an arrow on each side shows which way round to read the steps
+        const [ax, ay] = c[i],
+          [bx, by] = c[i + 1],
+          [dx, dy] = norm(bx - ax, by - ay),
+          mx = (ax + bx) / 2 + dx * 6,
+          my = (ay + by) / 2 + dy * 6,
+          z = small ? 9 : 12;
+        for (const q of [-1, 1])
+          seg(mx - dx * z - dy * z * q, my - dy * z + dx * z * q, mx, my, s, s, w * 1.3, wd * 0.8);
+      }
+    let now = -1;
+    if (!calm && g === 1) {
+      // one pulse keeps going round; the step it has reached is highlighted
+      const h = ((t0.loop - RUN) / LAP) * len;
+      for (let i = 0; i < 16; i++) {
+        const k = Math.min(1, (i + 1) / 5) * (1 - i / 16),
+          p = onLoop(h - i * 9),
+          q = onLoop(h - i * 9 - 9);
+        seg(...p, ...q, s, s, w * 1.5 * k, wd * 1.2);
+        seg(...p, ...q, s, s, w * 0.22 * k, wd * 5);
+      }
+      const m = (h + 30) % len;
+      now = m < a ? 2 : m < a + b ? 3 : m < 2 * a + b ? 0 : 1;
+    }
+    if (now !== step) {
+      step = now;
+      stepEls.forEach((e, i) => e.classList.toggle('dim', now >= 0 && i !== now));
+    }
+  }
+  /* the permissions picture: lines spread, go down through the layers, and the ones let through meet again */
+  function drawGate() {
+    const { g, out, y1, y2, lines, s, w, k } = gate;
+    if (w < 0.01) return;
+    const t = grow(k) * 3,
+      wd = small ? 1.8 : 2.4;
+    const L = (ax, ay, bx, by, q) => {
+      q = clamp(q, 0, 1);
+      if (q <= 0) return;
+      const x = mix(ax, bx, q),
+        y = mix(ay, by, q);
+      seg(ax, ay, x, y, s, s, w * 0.8, wd);
+      seg(ax, ay, x, y, s, s, w * 0.09, wd * 4);
+    };
+    for (const l of lines) {
+      L(...g, l.x, y1, t);
+      const e = l.y || y2,
+        q = ((t - 1) * (y2 - y1)) / (e - y1);
+      L(l.x, y1, l.x, e, q);
+      if (l.y) l.part.lit = q >= 1 ? w : 0;
+      else L(l.x, y2, ...out, t - 2);
+    }
+  }
   function retrace() {
     cnt = 0;
+    if (loop) loop.w = 0;
+    gate.w = 0;
     parts.forEach((p) => (p.lit = 0));
     for (const k in fans) fans[k].w = 0;
     for (const p of pics) p.w = 0;
@@ -484,6 +621,9 @@
         }
       }
     }
+    drawGate();
+    base = cnt;
+    drawLoop();
     dirty = false;
   }
 
@@ -507,7 +647,7 @@
         }),
       { threshold: [0, 0.4] },
     );
-    $$('.stop .stage').forEach((e) => io.observe(e));
+    $$('.stop .stage,.loop').forEach((e) => io.observe(e));
   }
   $$('.p').forEach((el) => {
     const on = (v) => () => {
@@ -519,20 +659,6 @@
     el.addEventListener('focusin', on(1));
     el.addEventListener('focusout', on(0));
   });
-  const holo = $('.surgery');
-  if (!calm) {
-    holo.classList.add('wait');
-    new IntersectionObserver(
-      (es, o) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            holo.classList.remove('wait');
-            o.disconnect();
-          }
-        }),
-      { threshold: 0.35 },
-    ).observe(holo);
-  }
   /* ---------- drawing ---------- */
   const V2 = '#version 300 es\nprecision highp float;',
     FS = V2 + 'layout(location=0) in vec2 q;out vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0,1);}';
@@ -560,12 +686,12 @@
     'uniform sampler2D noi;float haze(vec2 p,float t){float a=texture(noi,p/620.+vec2(t*.011,-t*.006)).r,b=texture(noi,p/210.+vec2(-t*.017,t*.012)).r,c=texture(noi,p/61.+vec2(t*.02,t*.03)).r;return a*.5+b*.32+c*.18;}';
   const pRay = prog(
     V2 +
-      `layout(location=0) in vec2 q;layout(location=1) in vec4 ab;layout(location=2) in vec4 sw;layout(location=3) in float k;uniform vec2 vp;uniform float sy;out vec4 v;out vec2 pg;flat out float kk;
-void main(){vec2 a=ab.xy,b=ab.zw,d=b-a;float l=max(length(d),.001);d/=l;vec2 n=vec2(-d.y,d.x);float e=sw.w*2.2+1.;float t=q.x*.5+.5;vec2 p=a+d*(l*t)+n*q.y*e;pg=p;v=vec4(q.y*e,mix(sw.x,sw.y,t),sw.z,sw.w);kk=k;p.y-=sy;gl_Position=vec4(p/vp*2.-1.,0,1);gl_Position.y*=-1.;}`,
+      `layout(location=0) in vec2 q;layout(location=1) in vec4 ab;layout(location=2) in vec4 sw;layout(location=3) in float k;uniform vec2 vp;uniform float sy;out vec4 v;out vec2 pg;flat out float kk;flat out vec2 cc;
+void main(){cc=(ab.xy+ab.zw)*.5;vec2 a=ab.xy,b=ab.zw,d=b-a;float l=max(length(d),.001);d/=l;vec2 n=vec2(-d.y,d.x);float e=sw.w*2.2+1.;float t=q.x*.5+.5;vec2 p=a+d*(l*t)+n*q.y*e;pg=p;v=vec4(q.y*e,mix(sw.x,sw.y,t),sw.z,sw.w);kk=k;if(k>0.){p=cc+q*(k+e);pg=p;v.x=0.;}p.y-=sy;gl_Position=vec4(p/vp*2.-1.,0,1);gl_Position.y*=-1.;}`,
     V2 +
       NOI +
-      `in vec4 v;in vec2 pg;flat in float kk;uniform float front,t;uniform vec4 pul;uniform float ht;out vec4 o;
-void main(){float g=exp(-v.x*v.x/(v.w*v.w)*1.4);float a=v.z*g;a*=smoothstep(front,front-90.,v.y);float d=v.y-pul.x;a*=1.+pul.y*exp(-d*d/26000.);
+      `in vec4 v;in vec2 pg;flat in float kk;flat in vec2 cc;uniform float front,t;uniform vec4 pul;uniform float ht;out vec4 o;
+void main(){float x=kk>0.?length(pg-cc)-kk:v.x,g=exp(-x*x/(v.w*v.w)*1.4);float a=v.z*g;a*=smoothstep(front,front-90.,v.y);float d=v.y-pul.x;a*=1.+pul.y*exp(-d*d/26000.);
 a*=smoothstep(ht,ht+150.,pg.y);float h=haze(pg,t);a*=.28+1.5*h*h*1.9;o=vec4(vec3(1.,.9,.72)*a,1);}`,
   );
   const pBlur = prog(
@@ -720,7 +846,9 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     last = 0,
     partData,
     ls = -1,
-    time = 40;
+    time = 40,
+    act = 0,
+    moving = true;
   function sAt(y) {
     let b = 0;
     for (const p of path) {
@@ -731,6 +859,8 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
   function frame(now) {
     requestAnimationFrame(frame);
     if (D.hidden) return;
+    if (scrollY !== ls || dirty || moving || playing.size || t0.loop) act = now;
+    else if (now - act > 1500 && now - last < 48) return; // nothing is happening, so draw 20 times a second
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const sy = scrollY;
@@ -742,12 +872,17 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
       dirty = true;
       if (t0[k] > RUN) playing.delete(k);
     }
+    if (loop && t0.loop && !playing.has('loop')) {
+      t0.loop += dt;
+      if (!dirty) drawLoop();
+    }
     if (dirty) retrace();
     if (!calm) {
       const goal = sAt(sy + H * 1.25) + 700,
         base = sAt(sy - H * 0.6);
       front = Math.max(front, base);
-      if (goal > front) front += Math.min((goal - front) * dt * 3.4 + 260 * dt, 5200 * dt);
+      moving = goal > front + 1;
+      if (moving) front += Math.min((goal - front) * dt * 3.4 + 260 * dt, 5200 * dt);
       pul[0] += 3600 * dt;
     }
     pl += (light.page - pl) * Math.min(1, dt * 5);
@@ -824,7 +959,9 @@ if(ty>2.5&&ty<3.5)g*=.7+.3*step(.5,fract(l.x/3.));if(ty>7.5)g+=vec3(1.,.9,.7)*.3
     let cur = '';
     for (const id of ['work', 'reading', 'side-projects']) if (rectOf(D.getElementById(id)).y <= m) cur = id;
     nav.forEach((a) =>
-      a.hash.slice(1) === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'),
+      cur && (a.dataset.id || a.hash.slice(1)) === cur
+        ? a.setAttribute('aria-current', 'true')
+        : a.removeAttribute('aria-current'),
     );
   }
   let lw = 0,
