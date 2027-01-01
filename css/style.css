@@ -1255,6 +1255,22 @@ footer .about {
 .copy > p.next {
   margin-top: 14px;
 }
+.tools p {
+  color: #c9c2b4;
+  max-width: 35em;
+  margin: 8px 0 28px;
+}
+.cv .who {
+  position: static;
+}
+.cv {
+  row-gap: clamp(30px, 4vw, 56px);
+}
+@media (max-width: 820px) {
+  .tools p {
+    margin-top: 0;
+  }
+}
 
 .lost {
   min-height: 100vh;
